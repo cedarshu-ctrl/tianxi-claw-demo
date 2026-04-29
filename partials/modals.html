@@ -1,0 +1,96 @@
+<!-- Skills Detail Modal -->
+<div class="skills-detail-overlay" id="skills-detail-overlay" aria-hidden="true">
+  <div class="skills-detail-modal" role="dialog" aria-modal="true" aria-label="技能详情">
+    <div class="skills-detail-titlebar">
+      <button class="skills-detail-close-btn" type="button" aria-label="关闭">
+        <img src="./icon/skills-detail-close.svg" alt="" />
+      </button>
+    </div>
+
+    <div class="skills-detail-body">
+      <div class="skills-detail-hero">
+        <div class="skills-detail-icon">
+          <img id="skills-detail-icon" src="./icon/skill-1.png" alt="" />
+        </div>
+        <div class="skills-detail-head">
+          <div class="skills-detail-title" id="skills-detail-title">客户研究分析</div>
+          <div class="skills-detail-tags" id="skills-detail-tags">
+            <span class="skills-detail-tag">调研</span>
+            <span class="skills-detail-tag">市场调研</span>
+            <span class="skills-detail-tag">营销</span>
+          </div>
+        </div>
+        <div class="skills-detail-desc" id="skills-detail-desc">
+          customer-research: 采用多源研究方法，对信息来源进行优先级评估，并综合不同来源的内容生成结论，同时提供置信度评分。
+        </div>
+      </div>
+
+      <div class="skills-detail-meta">
+        <div class="skills-detail-meta-item">
+          <div class="skills-detail-meta-val" id="skills-detail-author">Pingo 等</div>
+          <div class="skills-detail-meta-key">开发者</div>
+        </div>
+        <div class="skills-detail-meta-divider"></div>
+        <div class="skills-detail-meta-item">
+          <div class="skills-detail-meta-val" id="skills-detail-count">3.1k</div>
+          <div class="skills-detail-meta-key">添加次数</div>
+        </div>
+        <div class="skills-detail-meta-divider"></div>
+        <div class="skills-detail-meta-item">
+          <div class="skills-detail-meta-val" id="skills-detail-source">Github</div>
+          <div class="skills-detail-meta-key">来源</div>
+        </div>
+        <div class="skills-detail-meta-divider"></div>
+        <div class="skills-detail-meta-item">
+          <div class="skills-detail-meta-val" id="skills-detail-updated">2026.04.10</div>
+          <div class="skills-detail-meta-key">更新时间</div>
+        </div>
+      </div>
+
+      <div class="skills-detail-added">
+        <div class="skills-detail-avatars" aria-hidden="true">
+          <img class="skills-detail-avatar" src="./icon/skills-detail-avatar1.png" alt="" />
+          <img class="skills-detail-avatar" src="./icon/skills-detail-avatar2.png" alt="" />
+        </div>
+        <div class="skills-detail-added-text" id="skills-detail-added">已添加到 2 只虾</div>
+      </div>
+    </div>
+
+    <div class="skills-detail-footer">
+      <button class="skills-detail-primary" type="button">去添加</button>
+      <div class="skills-detail-foot">
+        <img class="skills-detail-safe-icon" src="./icon/skills-detail-safe.svg" alt="" />
+        <span>已通过安全与合规验证，无恶意代码或数据泄露风险。</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Choose Shrimp Modal -->
+<div class="choose-shrimp-overlay" id="choose-shrimp-overlay" aria-hidden="true">
+  <div class="choose-shrimp-modal" role="dialog" aria-modal="true" aria-label="添加到你的虾">
+    <div class="choose-shrimp-titlebar">
+      <div class="choose-shrimp-title">添加到你的虾</div>
+      <button class="choose-shrimp-close" id="choose-shrimp-close" type="button" aria-label="关闭">
+        <img src="./icon/skills-detail-close.svg" alt="" />
+      </button>
+    </div>
+
+    <div class="choose-shrimp-body" id="choose-shrimp-list" role="listbox" aria-label="虾列表"></div>
+
+    <div class="choose-shrimp-footer">
+      <button class="choose-shrimp-selectall" id="choose-shrimp-selectall" type="button" aria-pressed="false">
+        <span class="choose-shrimp-checkbox" aria-hidden="true">
+          <span class="choose-shrimp-checkbox-bg"></span>
+          <span class="choose-shrimp-checkbox-box"></span>
+          <img class="choose-shrimp-checkbox-tick" src="./icon/checkbox-check.svg" alt="" />
+        </span>
+        <span class="choose-shrimp-selectall-text">全选</span>
+      </button>
+      <div class="choose-shrimp-footer-actions">
+        <button class="choose-shrimp-cancel" id="choose-shrimp-cancel" type="button">取消</button>
+        <button class="choose-shrimp-confirm" id="choose-shrimp-confirm" type="button" disabled>确认</button>
+      </div>
+    </div>
+  </div>
+</div>

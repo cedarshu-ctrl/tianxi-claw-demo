@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>天禧 Claw 原型 Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=63" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="window-frame">
+        <header class="tab-bar">
+          <div class="tab-left">
+            <div class="nav-actions">
+              <div class="icon-button icon-back" id="nav-back" aria-hidden="true">
+                <img src="./icon/nav-back.svg" alt="" style="transform: rotate(180deg);" />
+              </div>
+              <div class="icon-button icon-next" id="nav-forward" aria-hidden="true">
+                <img src="./icon/nav-forward.svg" alt="" />
+              </div>
+            </div>
+            <div class="tabs">
+              <div class="tab-chip" id="tab-home">
+                <span class="tab-home-icon" aria-hidden="true">
+                  <img class="tab-home-main" src="./icon/tab-home-main.svg" alt="" />
+                  <img class="tab-home-mid" src="./icon/tab-home-mid.svg" alt="" />
+                  <img class="tab-home-base" src="./icon/tab-home-base.svg" alt="" />
+                </span>
+                <span>主页</span>
+              </div>
+              <div class="tab-chip is-active" id="tab-claw">
+                <span class="tab-chip-icon tab-chip-icon-claw" aria-hidden="true">
+                  <img src="./icon/tab-claw.svg" alt="" style="filter: brightness(0) invert(1);" />
+                </span>
+                <span>天禧 Claw</span>
+              </div>
+            </div>
+          </div>
+          <div class="tab-right">
+            <div class="account-pill" aria-hidden="true">
+              <img class="account-user" src="./icon/account-user.svg" alt="" />
+              <span class="account-caret-wrap">
+                <img class="account-caret-image" src="./icon/account-caret.svg" alt="" />
+              </span>
+            </div>
+            <div class="icon-button pin-button" aria-hidden="true">
+              <img src="./icon/win-pin.svg" alt="" />
+            </div>
+            <div class="icon-button mini-button" aria-hidden="true">
+              <img src="./icon/win-minimize.svg" alt="" />
+            </div>
+            <div class="icon-button square-button" aria-hidden="true">
+              <img src="./icon/win-maximize.svg" alt="" />
+            </div>
+            <div class="icon-button close-button" aria-hidden="true">
+              <img src="./icon/win-close.svg" alt="" />
+            </div>
+          </div>
+        </header>
+
+        <div class="window-body">
+          <div class="top-tip">
+            <div class="tip-badge">
+              <img
+                class="tip-icon"
+                src="./icon/handbook.svg"
+                alt=""
+              />
+              <span>玩转手册</span>
+            </div>
+            <div class="tip-icon-btn" id="btn-history" title="历史对话">
+              <div class="tip-icon-inner">
+                <img src="./icon/history-btn.svg" alt="" />
+              </div>
+            </div>
+            <div class="tip-icon-btn" id="btn-agent-detail" title="虾详情">
+              <div class="tip-icon-inner tip-icon-inner-lg">
+                <img src="./icon/account-detail.svg" alt="" />
+              </div>
+            </div>
+          </div>
+          <aside class="sidebar" id="sidebar">
+            <!-- Expanded state -->
+            <div class="sidebar-inner" id="sidebar-expanded">
+              <div class="sidebar-header">
+                <img
+                  class="sidebar-logo"
+                  src="./icon/sidebar-logo.svg"
+                  alt="天禧 Claw"
+                />
+                <img
+                  class="mini-square-image sidebar-toggle"
+                  id="sidebar-collapse-btn"
+                  src="./icon/sidebar-collapse.svg"
+                  alt=""
+                />
+              </div>
+
+              <div class="sidebar-content">
+                <section class="agent-block">
+                  <div class="agent-card is-active" data-agent="xiaguangjia">
+                    <div class="agent-avatar-wrap" style="background: #fee2e2;">
+                      <div class="agent-avatar-clip">
+                        <img src="./icon/figma/6e7f35b4-698d-4cbc-8548-89e49d2d6816.png" alt="" />
+                      </div>
+                    </div>
+                    <span class="agent-copy">
+                      <strong>虾管家</strong>
+                      <small>龙虾小管家，搞不定时就找他</small>
+                    </span>
+                  </div>
+
+                  <nav class="history-list" data-agent="xiaguangjia">
+                    <div class="history-item" data-hist-idx="0">
+                      <img class="history-icon" src="./icon/chat-bubble.svg" alt="" />
+                      <span>第一次使用，帮我初始化</span>
+                    </div>
+                    <div class="history-item" data-hist-idx="1">
+                      <img class="history-icon" src="./icon/chat-bubble.svg" alt="" />
+                      <span>什么是第一性原理？</span>
+                    </div>
+                  </nav>
+                </section>
+
+                <div class="sidebar-bottom">
+                  <div class="create-agent-button">
+                    <img src="./icon/plus.svg" alt="" />
+                    <span>新建一只虾</span>
+                  </div>
+
+                  <nav class="sidebar-links">
+                    <div class="sidebar-link" id="sidebar-skill-market">
+                      <img src="./icon/gear.svg" alt="" />
+                      <span>技能广场</span>
+                    </div>
+                    <div class="sidebar-link" id="sidebar-timer-task">
+                      <img src="./icon/clock.svg" alt="" />
+                      <span>定时任务</span>
+                    </div>
+                  </nav>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsed state -->
+            <div class="sidebar-collapsed" id="sidebar-collapsed">
+              <div class="collapsed-top">
+                <img
+                  class="sidebar-toggle-btn"
+                  id="sidebar-expand-btn"
+                  src="./icon/sidebar-expand.svg"
+                  alt=""
+                />
+                <div class="collapsed-active-wrap">
+                  <img class="collapsed-active-img" src="./icon/figma/195725a2-e04d-49d9-aefb-4a57647f371f.png" alt="" />
+                </div>
+              </div>
+              <div class="collapsed-new-btn">
+                <img src="./icon/plus.svg" alt="" />
+              </div>
+              <div class="collapsed-nav">
+                <div class="collapsed-nav-item">
+                  <img class="collapsed-nav-icon-sm" src="./icon/gear.svg" alt="" />
+                </div>
+                <div class="collapsed-nav-item">
+                  <img class="collapsed-nav-icon-lg" src="./icon/history-btn.svg" alt="" />
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="main-area-wrap" id="main-area-wrap">
+            <section class="main-stage">
+              <div class="main-stage-scroll" id="main-stage-scroll">
+                <div class="main-stage-scroll-inner">
+                  <div id="partial-welcome"></div>
+                  <div id="partial-skills-market"></div>
+                  <div id="partial-modals"></div>
+                  <div id="partial-conversation"></div>
+                </div>
+              </div>
+
+              <div id="partial-composer"></div>
+            </section>
+
+            <div id="partial-preview-panel"></div>
+          </div>
+
+          <div id="partial-panels"></div>
+
+        </div>
+      </section>
+    </main>
+
+    <script>
+    (async function() {
+      const partials = [
+        ['partial-welcome',        'partials/welcome.html'],
+        ['partial-skills-market',  'partials/skills-market.html'],
+        ['partial-modals',         'partials/modals.html'],
+        ['partial-conversation',   'partials/conversation.html'],
+        ['partial-composer',       'partials/composer.html'],
+        ['partial-preview-panel',  'partials/preview-panel.html'],
+        ['partial-panels',         'partials/panels.html'],
+      ];
+
+      await Promise.all(partials.map(async ([id, url]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const html = await fetch(url).then(r => r.text());
+        el.outerHTML = html;
+      }));
+
+      const script = document.createElement('script');
+      script.src = './script.js?v=56';
+      document.body.appendChild(script);
+    })();
+    </script>
+  </body>
+</html>

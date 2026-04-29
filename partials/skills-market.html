@@ -1,0 +1,622 @@
+<section class="skills-market-page" id="skills-market-page" style="display: none;">
+  <div class="skills-market-container">
+    <div class="skills-market-header">
+      <div class="skills-market-title">技能广场</div>
+      <div class="skills-market-actions">
+        <div class="skills-market-search" role="search">
+          <img class="skills-market-search-icon" src="./icon/skills-search.svg" alt="" />
+          <input class="skills-market-search-input" placeholder="搜索技能名称、描述或标签" />
+          <div class="skills-market-autocomplete" id="skills-market-autocomplete" role="listbox" aria-label="搜索联想"></div>
+        </div>
+        <button class="skills-market-btn skills-market-btn-ghost" type="button">
+          <img class="skills-market-btn-icon" src="./icon/skills-manage.svg" alt="" />
+          管理技能
+        </button>
+        <div class="skills-market-create-wrap">
+          <button class="skills-market-btn skills-market-btn-primary" type="button">
+            <img class="skills-market-btn-icon" src="./icon/skills-add.svg" alt="" />
+            新建技能
+          </button>
+          <div class="skills-market-create-hover" aria-hidden="true">
+            <div class="skills-market-create-hover-item">
+              <span class="skills-market-create-hover-icon" aria-hidden="true">
+                <img src="./icon/skills-create-by-chat.svg" alt="" />
+              </span>
+              <span class="skills-market-create-hover-text">
+                <span class="skills-market-create-hover-title">使用对话新建</span>
+                <span class="skills-market-create-hover-desc">描述你的需求，AI 帮你生成</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Module 1: 广告位 Banner Carousel ===== -->
+    <div class="skillpkg-banner-section">
+      <div class="skillpkg-banner-viewport" id="skillpkg-banner-viewport">
+        <div class="skillpkg-banner-track" id="skillpkg-banner-track">
+          <div class="skillpkg-banner-slide">
+            <div class="skillpkg-banner-card" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 60%, #a78bfa 100%);">
+              <div class="skillpkg-banner-info">
+                <span class="skillpkg-banner-label">技能包</span>
+                <div class="skillpkg-banner-name">大学英语四六级备考技能包</div>
+                <div class="skillpkg-banner-tagline">一站式搞定词汇 / 刷题 / 作文</div>
+                <div class="skillpkg-banner-count-badge">含 3 个技能</div>
+              </div>
+              <div class="skillpkg-banner-deco" aria-hidden="true">📚</div>
+            </div>
+          </div>
+          <div class="skillpkg-banner-slide">
+            <div class="skillpkg-banner-card" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 60%, #ec4899 100%);">
+              <div class="skillpkg-banner-info">
+                <span class="skillpkg-banner-label">技能包</span>
+                <div class="skillpkg-banner-name">职场办公效率提升技能包</div>
+                <div class="skillpkg-banner-tagline">PPT / 邮件 / 数据分析一键搞定</div>
+                <div class="skillpkg-banner-count-badge">含 5 个技能</div>
+              </div>
+              <div class="skillpkg-banner-deco" aria-hidden="true">💼</div>
+            </div>
+          </div>
+          <div class="skillpkg-banner-slide">
+            <div class="skillpkg-banner-card" style="background: linear-gradient(135deg, #10b981 0%, #059669 60%, #0d9488 100%);">
+              <div class="skillpkg-banner-info">
+                <span class="skillpkg-banner-label">技能包</span>
+                <div class="skillpkg-banner-name">健康自律生活管理技能包</div>
+                <div class="skillpkg-banner-tagline">饮食 / 运动 / 睡眠全方位管理</div>
+                <div class="skillpkg-banner-count-badge">含 4 个技能</div>
+              </div>
+              <div class="skillpkg-banner-deco" aria-hidden="true">🏃</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="skillpkg-banner-dots">
+        <span class="skillpkg-banner-dot is-active" data-idx="0"></span>
+        <span class="skillpkg-banner-dot" data-idx="1"></span>
+      </div>
+    </div>
+
+    <!-- ===== Module 2: 技能包推荐 ===== -->
+    <div class="skillpkg-rec-section">
+      <div class="skillpkg-rec-header">
+        <span class="skillpkg-rec-title">技能包推荐</span>
+      </div>
+      <div class="skillpkg-rec-tabs-wrap">
+        <div class="skillpkg-rec-tabs" id="skillpkg-rec-tabs" role="tablist" aria-label="技能包分类">
+          <button class="skillpkg-rec-tab is-active" data-pkg-cat="all" type="button">全部</button>
+          <button class="skillpkg-rec-tab" data-pkg-cat="office" type="button">办公提效</button>
+          <button class="skillpkg-rec-tab" data-pkg-cat="education" type="button">学习教育</button>
+          <button class="skillpkg-rec-tab" data-pkg-cat="entertainment" type="button">娱乐体验</button>
+          <button class="skillpkg-rec-tab" data-pkg-cat="lifestyle" type="button">自律生活</button>
+          <button class="skillpkg-rec-tab" data-pkg-cat="finance" type="button">财务金融</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Module 3: 分类技能包展示区 ===== -->
+    <div class="skillpkg-grid-section">
+      <div class="skillpkg-grid" id="skillpkg-grid"></div>
+      <div class="skillpkg-more-row" id="skillpkg-more-row" style="display:none;">
+        <button class="skillpkg-more-btn" id="skillpkg-more-btn" type="button">查看更多</button>
+      </div>
+    </div>
+
+    <div class="skills-market-tabs" role="tablist" aria-label="技能分类">
+      <button class="skills-market-tab is-active" type="button">精选</button>
+      <button class="skills-market-tab" type="button">工作</button>
+      <button class="skills-market-tab" type="button">学习</button>
+      <button class="skills-market-tab" type="button">游戏</button>
+      <button class="skills-market-tab" type="button">娱乐</button>
+    </div>
+
+    <div class="skills-card-grid">
+      <article class="skills-card">
+        <div class="skills-card-top">
+          <img class="skills-card-icon" src="./icon/skill-1.png" alt="" />
+          <span class="skills-card-badge">
+            <span class="skills-card-badge-icon" aria-hidden="true">
+              <img class="skills-card-badge-success" src="./icon/成功.svg" alt="" />
+            </span>
+            <span>已添加</span>
+          </span>
+        </div>
+        <div class="skills-card-body">
+          <h3 class="skills-card-title">AI 文本优化</h3>
+          <p class="skills-card-desc">识别和去除 AI 生成文本的痕迹，使文字听起来更自然、更有人味</p>
+        </div>
+        <div class="skills-card-footer">
+          <div class="skills-card-tags">
+            <span class="skills-card-tag">写作</span>
+            <span class="skills-card-tag">内容优化</span>
+          </div>
+          <div class="skills-card-meta">7.3k 添加</div>
+        </div>
+      </article>
+
+      <article class="skills-card">
+        <div class="skills-card-top">
+          <img class="skills-card-icon" src="./icon/skill-3.png" alt="" />
+        </div>
+        <div class="skills-card-body">
+          <h3 class="skills-card-title">营销文案创作</h3>
+          <p class="skills-card-desc">用于为任意页面撰写、改写或优化营销文案，包括首页、落地页、定价页、功能页、关于页或…</p>
+        </div>
+        <div class="skills-card-footer">
+          <div class="skills-card-tags">
+            <span class="skills-card-tag">营销</span>
+            <span class="skills-card-tag">写作</span>
+          </div>
+          <div class="skills-card-meta">3.3k 添加</div>
+        </div>
+      </article>
+
+      <article class="skills-card">
+        <div class="skills-card-top">
+          <img class="skills-card-icon" src="./icon/skill-8.png" alt="" />
+        </div>
+        <div class="skills-card-body">
+          <h3 class="skills-card-title">客户研究分析</h3>
+          <p class="skills-card-desc">采用多源研究方法，对信息来源进行优先级评估，并综合不同来源的内容生成结论，同时提…</p>
+        </div>
+        <div class="skills-card-footer">
+          <div class="skills-card-tags">
+            <span class="skills-card-tag">调研</span>
+            <span class="skills-card-tag">市场调研</span>
+            <span class="skills-card-tag">营销</span>
+          </div>
+          <div class="skills-card-meta">2.9k 添加</div>
+        </div>
+      </article>
+
+      <article class="skills-card">
+        <div class="skills-card-top">
+          <img class="skills-card-icon" src="./icon/skill-2.png" alt="" />
+        </div>
+        <div class="skills-card-body">
+          <h3 class="skills-card-title">营销心理分析</h3>
+          <p class="skills-card-desc">将心理学原理、思维模型、行为科学应用到营销中，增强用户对内容的理解与接受度</p>
+        </div>
+        <div class="skills-card-footer">
+          <div class="skills-card-tags">
+            <span class="skills-card-tag">写作</span>
+            <span class="skills-card-tag">内容优化</span>
+          </div>
+          <div class="skills-card-meta">7.3k 添加</div>
+        </div>
+      </article>
+
+      <article class="skills-card">
+        <div class="skills-card-top">
+          <img class="skills-card-icon" src="./icon/skill-4.png" alt="" />
+        </div>
+        <div class="skills-card-body">
+          <h3 class="skills-card-title">营销心理分析</h3>
+          <p class="skills-card-desc">将心理学原理、思维模型、行为科学应用到营销中，增强用户提及以下内容的理解与接受度</p>
+        </div>
+        <div class="skills-card-footer">
+          <div class="skills-card-tags">
+            <span class="skills-card-tag">写作</span>
+            <span class="skills-card-tag">内容优化</span>
+          </div>
+          <div class="skills-card-meta">2.8k 添加</div>
+        </div>
+      </article>
+
+      <article class="skills-card">
+        <div class="skills-card-top">
+          <img class="skills-card-icon" src="./icon/skill-5.png" alt="" />
+          <span class="skills-card-badge">
+            <span class="skills-card-badge-icon" aria-hidden="true">
+              <img class="skills-card-badge-success" src="./icon/成功.svg" alt="" />
+            </span>
+            <span>已添加</span>
+          </span>
+        </div>
+        <div class="skills-card-body">
+          <h3 class="skills-card-title">用户洞察提炼</h3>
+          <p class="skills-card-desc">通过主题分析、亲和图分析法、用户画像构建和机会规模评估，将访谈笔记、调查数据和客服…</p>
+        </div>
+        <div class="skills-card-footer">
+          <div class="skills-card-tags">
+            <span class="skills-card-tag">产品</span>
+            <span class="skills-card-tag">调研</span>
+          </div>
+          <div class="skills-card-meta">4.0k 添加</div>
+        </div>
+      </article>
+
+      <article class="skills-card">
+        <div class="skills-card-top">
+          <img class="skills-card-icon" src="./icon/skill-6.png" alt="" />
+        </div>
+        <div class="skills-card-body">
+          <h3 class="skills-card-title">营销策划</h3>
+          <p class="skills-card-desc">提供 SaaS 或软件产品的营销创意、灵感或策略。当用户提及以下内容时适用：营销创意、…</p>
+        </div>
+        <div class="skills-card-footer">
+          <div class="skills-card-tags">
+            <span class="skills-card-tag">营销</span>
+            <span class="skills-card-tag">规划</span>
+          </div>
+          <div class="skills-card-meta">2.9k 添加</div>
+        </div>
+      </article>
+
+      <article class="skills-card">
+        <div class="skills-card-top">
+          <img class="skills-card-icon" src="./icon/skill-1.png" alt="" />
+        </div>
+        <div class="skills-card-body">
+          <h3 class="skills-card-title">AI 文本优化</h3>
+          <p class="skills-card-desc">识别和去除 AI 生成文本的痕迹，使文字听起来更自然、更有人味</p>
+        </div>
+        <div class="skills-card-footer">
+          <div class="skills-card-tags">
+            <span class="skills-card-tag">写作</span>
+            <span class="skills-card-tag">内容优化</span>
+          </div>
+          <div class="skills-card-meta">7.3k 添加</div>
+        </div>
+      </article>
+
+      <article class="skills-card">
+        <div class="skills-card-top">
+          <img class="skills-card-icon" src="./icon/skill-3.png" alt="" />
+          <span class="skills-card-badge">
+            <span class="skills-card-badge-icon" aria-hidden="true">
+              <img class="skills-card-badge-success" src="./icon/成功.svg" alt="" />
+            </span>
+            <span>已添加</span>
+          </span>
+        </div>
+        <div class="skills-card-body">
+          <h3 class="skills-card-title">营销文案创作</h3>
+          <p class="skills-card-desc">用于为任意页面撰写、改写或优化营销文案，包括首页、落地页、定价页、功能页、关于页或…</p>
+        </div>
+        <div class="skills-card-footer">
+          <div class="skills-card-tags">
+            <span class="skills-card-tag">营销</span>
+            <span class="skills-card-tag">写作</span>
+          </div>
+          <div class="skills-card-meta">3.3k 添加</div>
+        </div>
+      </article>
+
+      <article class="skills-card">
+        <div class="skills-card-top">
+          <img class="skills-card-icon" src="./icon/skill-7.png" alt="" />
+          <span class="skills-card-badge">
+            <span class="skills-card-badge-icon" aria-hidden="true">
+              <img class="skills-card-badge-success" src="./icon/成功.svg" alt="" />
+            </span>
+            <span>已添加</span>
+          </span>
+        </div>
+        <div class="skills-card-body">
+          <h3 class="skills-card-title">产品路线图设计</h3>
+          <p class="skills-card-desc">使用 RICE、MoSCoW 等优先级框架以及依赖关系映射来制定产品路线图，并支持路线图的更…</p>
+        </div>
+        <div class="skills-card-footer">
+          <div class="skills-card-tags">
+            <span class="skills-card-tag">写作</span>
+            <span class="skills-card-tag">规划</span>
+          </div>
+          <div class="skills-card-meta">7.3k 添加</div>
+        </div>
+      </article>
+
+      <article class="skills-card">
+        <div class="skills-card-top">
+          <img class="skills-card-icon" src="./icon/skill-6.png" alt="" />
+          <span class="skills-card-badge">
+            <span class="skills-card-badge-icon" aria-hidden="true">
+              <img class="skills-card-badge-success" src="./icon/成功.svg" alt="" />
+            </span>
+            <span>已添加</span>
+          </span>
+        </div>
+        <div class="skills-card-body">
+          <h3 class="skills-card-title">产品方案梳理</h3>
+          <p class="skills-card-desc">在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求…</p>
+        </div>
+        <div class="skills-card-footer">
+          <div class="skills-card-tags">
+            <span class="skills-card-tag">产品</span>
+            <span class="skills-card-tag">文档</span>
+            <span class="skills-card-tag">规划</span>
+          </div>
+          <div class="skills-card-meta">5.7k 添加</div>
+        </div>
+      </article>
+
+      <article class="skills-card">
+        <div class="skills-card-top">
+          <img class="skills-card-icon" src="./icon/skill-9.png" alt="" />
+        </div>
+        <div class="skills-card-body">
+          <h3 class="skills-card-title">内容选题规划</h3>
+          <p class="skills-card-desc">用于规划内容策略、决定创作方向或确定选题。当用户提及以下内容时适用：内容策略、"该…</p>
+        </div>
+        <div class="skills-card-footer">
+          <div class="skills-card-tags">
+            <span class="skills-card-tag">营销</span>
+            <span class="skills-card-tag">规划</span>
+          </div>
+          <div class="skills-card-meta">3.7k 添加</div>
+        </div>
+      </article>
+    </div>
+    <div class="all-skills-section">
+      <div class="all-skills-header">
+        <div class="all-skills-title">全部技能</div>
+        <button class="all-skills-sort" type="button">
+          <span class="all-skills-sort-icon" aria-hidden="true"></span>
+          <span>排序</span>
+        </button>
+      </div>
+
+      <div class="all-skills-grid">
+        <article class="all-skill-card">
+          <img class="all-skill-icon" src="./icon/skill-2.png" alt="" />
+          <div class="all-skill-main">
+            <div class="all-skill-row">
+              <div class="all-skill-title-tags">
+                <div class="all-skill-name">产品方案梳理</div>
+                <div class="all-skill-tags">
+                  <span class="all-skill-tag">产品</span>
+                  <span class="all-skill-tag">文档</span>
+                  <span class="all-skill-tag">规划</span>
+                </div>
+              </div>
+              <span class="skills-card-badge">
+                <span class="skills-card-badge-icon" aria-hidden="true">
+                  <img class="skills-card-badge-success" src="./icon/成功.svg" alt="" />
+                </span>
+                <span>已添加</span>
+              </span>
+            </div>
+            <div class="all-skill-desc">brainstorming: 在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求转为为清晰可交付的文档。</div>
+          </div>
+        </article>
+
+        <article class="all-skill-card">
+          <img class="all-skill-icon" src="./icon/skill-1.png" alt="" />
+          <div class="all-skill-main">
+            <div class="all-skill-row">
+              <div class="all-skill-title-tags">
+                <div class="all-skill-name">AI 文本优化</div>
+                <div class="all-skill-tags">
+                  <span class="all-skill-tag">写作</span>
+                  <span class="all-skill-tag">内容优化</span>
+                </div>
+              </div>
+            </div>
+            <div class="all-skill-desc">brainstorming: 在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求转为为清晰可交付的文档。</div>
+          </div>
+        </article>
+
+        <article class="all-skill-card">
+          <img class="all-skill-icon" src="./icon/skill-5.png" alt="" />
+          <div class="all-skill-main">
+            <div class="all-skill-row">
+              <div class="all-skill-title-tags">
+                <div class="all-skill-name">用户洞察提炼</div>
+                <div class="all-skill-tags">
+                  <span class="all-skill-tag">产品</span>
+                  <span class="all-skill-tag">调研</span>
+                  <span class="all-skill-tag">数据分析</span>
+                </div>
+              </div>
+            </div>
+            <div class="all-skill-desc">brainstorming: 在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求转为为清晰可交付的文档。</div>
+          </div>
+        </article>
+
+        <article class="all-skill-card">
+          <img class="all-skill-icon" src="./icon/skill-3.png" alt="" />
+          <div class="all-skill-main">
+            <div class="all-skill-row">
+              <div class="all-skill-title-tags">
+                <div class="all-skill-name">产品方案梳理</div>
+                <div class="all-skill-tags">
+                  <span class="all-skill-tag">产品</span>
+                  <span class="all-skill-tag">文档</span>
+                  <span class="all-skill-tag">规划</span>
+                </div>
+              </div>
+              <span class="skills-card-badge">
+                <span class="skills-card-badge-icon" aria-hidden="true">
+                  <img class="skills-card-badge-success" src="./icon/成功.svg" alt="" />
+                </span>
+                <span>已添加</span>
+              </span>
+            </div>
+            <div class="all-skill-desc">brainstorming: 在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求转为为清晰可交付的文档。</div>
+          </div>
+        </article>
+
+        <article class="all-skill-card">
+          <img class="all-skill-icon" src="./icon/skill-7.png" alt="" />
+          <div class="all-skill-main">
+            <div class="all-skill-row">
+              <div class="all-skill-title-tags">
+                <div class="all-skill-name">产品路线图设计</div>
+                <div class="all-skill-tags">
+                  <span class="all-skill-tag">产品</span>
+                  <span class="all-skill-tag">规划</span>
+                </div>
+              </div>
+            </div>
+            <div class="all-skill-desc">brainstorming: 在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求转为为清晰可交付的文档。</div>
+          </div>
+        </article>
+
+        <article class="all-skill-card">
+          <img class="all-skill-icon" src="./icon/skill-6.png" alt="" />
+          <div class="all-skill-main">
+            <div class="all-skill-row">
+              <div class="all-skill-title-tags">
+                <div class="all-skill-name">产品方案梳理</div>
+                <div class="all-skill-tags">
+                  <span class="all-skill-tag">营销</span>
+                  <span class="all-skill-tag">规划</span>
+                </div>
+              </div>
+            </div>
+            <div class="all-skill-desc">brainstorming: 在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求转为为清晰可交付的文档。</div>
+          </div>
+        </article>
+
+        <article class="all-skill-card">
+          <img class="all-skill-icon" src="./icon/skill-8.png" alt="" />
+          <div class="all-skill-main">
+            <div class="all-skill-row">
+              <div class="all-skill-title-tags">
+                <div class="all-skill-name">产品方案梳理</div>
+                <div class="all-skill-tags">
+                  <span class="all-skill-tag">产品</span>
+                  <span class="all-skill-tag">文档</span>
+                  <span class="all-skill-tag">规划</span>
+                </div>
+              </div>
+              <span class="skills-card-badge">
+                <span class="skills-card-badge-icon" aria-hidden="true">
+                  <img class="skills-card-badge-success" src="./icon/成功.svg" alt="" />
+                </span>
+                <span>已添加</span>
+              </span>
+            </div>
+            <div class="all-skill-desc">brainstorming: 在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求转为为清晰可交付的文档。</div>
+          </div>
+        </article>
+
+        <article class="all-skill-card">
+          <img class="all-skill-icon" src="./icon/skill-9.png" alt="" />
+          <div class="all-skill-main">
+            <div class="all-skill-row">
+              <div class="all-skill-title-tags">
+                <div class="all-skill-name">产品方案梳理</div>
+                <div class="all-skill-tags">
+                  <span class="all-skill-tag">产品</span>
+                  <span class="all-skill-tag">文档</span>
+                  <span class="all-skill-tag">规划</span>
+                </div>
+              </div>
+            </div>
+            <div class="all-skill-desc">brainstorming: 在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求转为为清晰可交付的文档。</div>
+          </div>
+        </article>
+
+        <article class="all-skill-card">
+          <img class="all-skill-icon" src="./icon/skill-2.png" alt="" />
+          <div class="all-skill-main">
+            <div class="all-skill-row">
+              <div class="all-skill-title-tags">
+                <div class="all-skill-name">产品方案梳理</div>
+                <div class="all-skill-tags">
+                  <span class="all-skill-tag">产品</span>
+                  <span class="all-skill-tag">文档</span>
+                  <span class="all-skill-tag">规划</span>
+                </div>
+              </div>
+            </div>
+            <div class="all-skill-desc">brainstorming: 在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求转为为清晰可交付的文档。</div>
+          </div>
+        </article>
+
+        <article class="all-skill-card">
+          <img class="all-skill-icon" src="./icon/skill-10.png" alt="" />
+          <div class="all-skill-main">
+            <div class="all-skill-row">
+              <div class="all-skill-title-tags">
+                <div class="all-skill-name">产品方案梳理</div>
+                <div class="all-skill-tags">
+                  <span class="all-skill-tag">产品</span>
+                  <span class="all-skill-tag">文档</span>
+                  <span class="all-skill-tag">规划</span>
+                </div>
+              </div>
+            </div>
+            <div class="all-skill-desc">brainstorming: 在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求转为为清晰可交付的文档。</div>
+          </div>
+        </article>
+
+        <article class="all-skill-card">
+          <img class="all-skill-icon" src="./icon/skill-2.png" alt="" />
+          <div class="all-skill-main">
+            <div class="all-skill-row">
+              <div class="all-skill-title-tags">
+                <div class="all-skill-name">产品方案梳理</div>
+                <div class="all-skill-tags">
+                  <span class="all-skill-tag">产品</span>
+                  <span class="all-skill-tag">文档</span>
+                  <span class="all-skill-tag">规划</span>
+                </div>
+              </div>
+            </div>
+            <div class="all-skill-desc">brainstorming: 在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求转为为清晰可交付的文档。</div>
+          </div>
+        </article>
+
+        <article class="all-skill-card">
+          <img class="all-skill-icon" src="./icon/skill-2.png" alt="" />
+          <div class="all-skill-main">
+            <div class="all-skill-row">
+              <div class="all-skill-title-tags">
+                <div class="all-skill-name">产品方案梳理</div>
+                <div class="all-skill-tags">
+                  <span class="all-skill-tag">产品</span>
+                  <span class="all-skill-tag">文档</span>
+                  <span class="all-skill-tag">规划</span>
+                </div>
+              </div>
+            </div>
+            <div class="all-skill-desc">brainstorming: 在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求转为为清晰可交付的文档。</div>
+          </div>
+        </article>
+
+        <article class="all-skill-card">
+          <img class="all-skill-icon" src="./icon/skill-2.png" alt="" />
+          <div class="all-skill-main">
+            <div class="all-skill-row">
+              <div class="all-skill-title-tags">
+                <div class="all-skill-name">产品方案梳理</div>
+                <div class="all-skill-tags">
+                  <span class="all-skill-tag">产品</span>
+                  <span class="all-skill-tag">文档</span>
+                  <span class="all-skill-tag">规划</span>
+                </div>
+              </div>
+            </div>
+            <div class="all-skill-desc">brainstorming: 在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求转为为清晰可交付的文档。</div>
+          </div>
+        </article>
+
+        <article class="all-skill-card">
+          <img class="all-skill-icon" src="./icon/skill-2.png" alt="" />
+          <div class="all-skill-main">
+            <div class="all-skill-row">
+              <div class="all-skill-title-tags">
+                <div class="all-skill-name">产品方案梳理</div>
+                <div class="all-skill-tags">
+                  <span class="all-skill-tag">产品</span>
+                  <span class="all-skill-tag">文档</span>
+                  <span class="all-skill-tag">规划</span>
+                </div>
+              </div>
+            </div>
+            <div class="all-skill-desc">brainstorming: 在开发具体功能前梳理用户意图、需求与设计方案，通过分步提问的方式，将模糊的产品需求转为为清晰可交付的文档。</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="all-skills-loading">
+        <div class="all-skills-loading-pill">
+          <span class="all-skills-loading-spin" aria-hidden="true"></span>
+          <span>加载中...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

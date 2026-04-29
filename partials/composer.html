@@ -1,0 +1,64 @@
+<!-- Add success toast -->
+<div class="add-success-toast" id="add-success-toast" aria-hidden="true">
+  <span class="add-success-toast-icon" aria-hidden="true">
+    <img class="add-success-toast-union" src="./icon/toast-success-union.svg" alt="" />
+    <img class="add-success-toast-check" src="./icon/toast-success-check.svg" alt="" />
+  </span>
+  <span class="add-success-toast-text">添加成功</span>
+  <button class="add-success-toast-close" id="add-success-toast-close" type="button" aria-label="关闭提示">
+    <img src="./icon/skills-detail-close.svg" alt="" />
+  </button>
+</div>
+
+<form class="composer-shell" id="composer-form">
+  <div class="composer-glow"></div>
+  <div class="composer-card">
+    <div class="composer-input-wrap">
+      <div
+        id="prompt-input"
+        class="prompt-editor"
+        contenteditable="true"
+        role="textbox"
+        aria-multiline="true"
+        data-placeholder="输入任务描述或提问任何问题"
+      ></div>
+    </div>
+    <div class="composer-toolbar">
+      <div class="toolbar-left">
+        <div class="pill-select">
+          <img
+            class="pill-icon"
+            src="./icon/skill-icon.svg"
+            alt=""
+          />
+          <span>技能</span>
+        </div>
+        <div class="pill-select">
+          <span class="pill-icon-mention">
+            <img src="./icon/mention-icon.svg" alt="" />
+          </span>
+          <span>提及</span>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <div class="tool-group-wrap">
+          <div class="tool-group">
+            <div class="tool-icon">
+              <img src="./file-icon.svg" alt="" />
+            </div>
+            <div class="tool-icon">
+              <img src="./image-icon.svg" alt="" />
+            </div>
+            <div class="tool-icon">
+              <img src="./voice-icon.svg" alt="" />
+            </div>
+          </div>
+          <span class="toolbar-divider"></span>
+        </div>
+        <button class="send-button" type="button">
+          <img src="./send.svg" alt="" />
+        </button>
+      </div>
+    </div>
+  </div>
+</form>
