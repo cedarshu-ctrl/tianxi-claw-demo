@@ -616,9 +616,18 @@ document.getElementById('sidebar-expand-btn')?.addEventListener('click', () => {
   windowBody.classList.remove('sidebar-is-collapsed');
 });
 
+// Legal demo history entry
+document.getElementById('history-legal-demo')?.addEventListener('click', () => {
+  document.querySelectorAll('.history-item').forEach(i => i.classList.remove('is-current'));
+  document.getElementById('history-legal-demo').classList.add('is-current');
+  showTeamBuildingConversation();
+});
+
 // History item click — switch active
 document.querySelectorAll('.history-item').forEach(item => {
   item.addEventListener('click', () => {
+    if (item.id === 'history-legal-demo') return;
+
     document.querySelectorAll('.history-item').forEach(i => i.classList.remove('is-current'));
     item.classList.add('is-current');
 
@@ -3079,51 +3088,185 @@ const AGENTS_TEAM = [
   },
 ];
 
+const LEGAL_EXPERTS = [
+  {
+    icon: '⚖️',
+    name: '法律检索专家',
+    expertise: '法条、案例、司法解释精准检索',
+    advantage: '直接用自然语言提问，自动匹配相关法条和判例，省去手动翻库的时间',
+    agentKey: 'legal-search',
+    agentColor: '#e0f2fe',
+    agentAvatar: './icon/figma/4929ce66-3cb1-4b11-b265-7957898d4503.png',
+    agentDesc: '法条、案例、司法解释，直接问',
+  },
+  {
+    icon: '📋',
+    name: '合同审查专家',
+    expertise: '合同风险识别与条款分析',
+    advantage: '合同丢过来，风险点和问题条款直接标出来，重点位置一目了然',
+    agentKey: 'contract-review',
+    agentColor: '#fef9c3',
+    agentAvatar: './icon/figma/53092936-2e60-4cc2-bbf0-1caafd87d810.png',
+    agentDesc: '合同风险点和问题条款直接标出',
+  },
+  {
+    icon: '🏛️',
+    name: '庭审辅助专家',
+    expertise: '案件脉络梳理、争议焦点归纳、庭审材料准备',
+    advantage: '整理案件时间线、归纳争议焦点、辅助准备庭审提纲和质证意见',
+    agentKey: 'trial-assist',
+    agentColor: '#f0fdf4',
+    agentAvatar: './icon/figma/61da691c-bfe5-4da7-a499-c38aa4bb1bfe.png',
+    agentDesc: '案件脉络、争议焦点、庭审材料',
+  },
+  {
+    icon: '📝',
+    name: '法律文书专家',
+    expertise: '起诉状、答辩状、法律意见书起草',
+    advantage: '说需求直接出稿，格式规范、要素齐全，可按需调整',
+    agentKey: 'legal-doc',
+    agentColor: '#fdf4ff',
+    agentAvatar: './icon/figma/a3d8d6f5-e399-4108-be4b-06175be4e067.png',
+    agentDesc: '起诉状、答辩状、法律意见书',
+  },
+];
+
 async function showTeamBuildingConversation() {
   if (!conversationStarted) conversationStarted = true;
   showConversation();
   conversationThread.innerHTML = '';
 
-  // User bubble
-  appendMessage(createUserBubble('帮我组建一支专属的虾特工队'));
+  const doScroll = () => {
+    const s = document.getElementById('main-stage-scroll');
+    if (s) s.scrollTop = s.scrollHeight;
+  };
 
-  // AI result section — stream via streamAppendBlocks
-  const card = document.createElement('div');
-  card.className = 'result-section';
-  card.style.opacity = '1';
-  card.innerHTML = '<p class="result-text">加载中...</p>';
-  appendMessage(card);
+  // Phase 1: Claw speaks first (no user bubble)
+  const card1 = document.createElement('div');
+  card1.className = 'result-section';
+  card1.style.opacity = '1';
+  card1.innerHTML = '<p class="result-text">加载中...</p>';
+  appendMessage(card1);
 
-  const teamHtml = AGENTS_TEAM.map((agent, i) => `
+  const expertCardsHtml = LEGAL_EXPERTS.map((e, i) => `
     <div class="agent-rec-card" data-agent-idx="${i}">
       <div class="agent-rec-card-header">
-        <span class="agent-rec-card-icon">${agent.icon}</span>
-        <span class="agent-rec-card-name">${escapeHtml(agent.name)}</span>
+        <span class="agent-rec-card-icon">${e.icon}</span>
+        <span class="agent-rec-card-name">${escapeHtml(e.name)}</span>
         <span class="agent-rec-install-action" data-agent-idx="${i}">安装</span>
       </div>
       <div class="agent-rec-card-section">
         <span class="agent-rec-card-label">擅长</span>
-        <span class="agent-rec-card-value">${escapeHtml(agent.expertise)}</span>
-      </div>
-      <div class="agent-rec-card-footer">
-        <div class="agent-rec-card-label">大屏优势</div>
-        <div class="agent-rec-card-advantage">${escapeHtml(agent.advantage)}</div>
+        <span class="agent-rec-card-value">${escapeHtml(e.expertise)}</span>
       </div>
     </div>
   `).join('');
 
-  const blocks = [
-    '<p class="result-text">分析完成！我检测到你正在使用 Moto 大折叠屏手机 ✨</p>',
-    '<p class="result-text">这款设备拥有超大内屏、原生分屏和悬停模式，基于你的设备优势，为你定制了 3 位专属搭档。它们不仅能干活，还特别会充分使用你设备优势，它们组合在一起能发挥"1+1>2"的效果：</p>',
-    '<p class="result-text">🎯 现在「折叠战队」已就位</p>',
-    `<div class="agent-rec-cards">${teamHtml}</div>`,
-    '<p class="result-text">这支覆盖你工作→生活→出行的"铁三角"团队，你希望先安装哪一位，还是一键全部部署？</p>',
-  ];
+  setTimeout(() => {
+    card1.innerHTML =
+      '<p class="result-text">您好，我是天禧Claw，您的专属 AI 助手，已经就位了。</p>' +
+      '<p class="result-text">我这边已经了解到您是法律工作者，我会一直在您身边——查资料、写材料、整理思路、分析问题，您有什么需要直接吩咐就好。</p>' +
+      '<p class="result-text">我这里还接入了专家集市，里面有大量预置好的专家智能体，需要的时候我可以随时调用，配合我一起给您处理更专业、更复杂的问题。</p>' +
+      '<p class="result-text">根据您的工作性质，我从专家集市里给您挑了 4 个，觉得您用得上：</p>' +
+      `<div class="agent-rec-cards">${expertCardsHtml}</div>` +
+      '<p class="result-text">这 4 个您先了解着，我们用起来再说。您现在手头有什么要处理的，直接告诉我？</p>';
+    doScroll();
+  }, 300);
 
-  const token = ++quickStartStreamToken;
-  await streamAppendBlocks(card, blocks, token);
+  // Phase 2: user asks about 庭审辅助专家
+  let delay = 1200;
+  setTimeout(() => {
+    appendMessage(createUserBubble('你说的那个庭审辅助专家，具体能做什么'));
+    doScroll();
+  }, delay);
+
+  delay += 600;
+  const card2 = document.createElement('div');
+  card2.className = 'result-section';
+  card2.style.opacity = '1';
+  card2.innerHTML = '<p class="result-text">加载中...</p>';
+  setTimeout(() => { appendMessage(card2); doScroll(); }, delay);
+  setTimeout(() => {
+    card2.innerHTML =
+      '<p class="result-text">它主要帮您做三件事：</p>' +
+      '<p class="result-text">一是整理案件时间线，把散乱的事实材料梳理成清晰的脉络；二是归纳争议焦点，帮您提前预判对方可能的攻防方向；三是辅助准备庭审提纲和质证意见，让您上庭前心里更有底。</p>' +
+      '<p class="result-text">您手头有案子在准备庭审吗？有的话我们可以直接试试。</p>';
+    doScroll();
+  }, delay + 400);
+
+  // Phase 3: user has a case
+  delay += 1400;
+  setTimeout(() => {
+    appendMessage(createUserBubble('有，下周有个劳动争议案要开庭'));
+    doScroll();
+  }, delay);
+
+  delay += 600;
+  const card3 = document.createElement('div');
+  card3.className = 'result-section';
+  card3.style.opacity = '1';
+  card3.innerHTML = '<p class="result-text">加载中...</p>';
+  setTimeout(() => { appendMessage(card3); doScroll(); }, delay);
+  setTimeout(() => {
+    card3.innerHTML =
+      '<p class="result-text">那正好用得上。您先把案件基本情况跟我说说，我帮您先理一遍。要不要顺手把庭审辅助专家也装上，配合我一起给您准备，效果会更好？</p>';
+    doScroll();
+  }, delay + 400);
+
+  // Phase 4: user says 装上
+  delay += 1400;
+  setTimeout(() => {
+    appendMessage(createUserBubble('装上'));
+    doScroll();
+  }, delay);
+
+  delay += 600;
+  const card4 = document.createElement('div');
+  card4.className = 'result-section';
+  card4.style.opacity = '1';
+  card4.innerHTML = '<p class="result-text">加载中...</p>';
+  setTimeout(() => { appendMessage(card4); doScroll(); }, delay);
+  setTimeout(() => {
+    card4.innerHTML =
+      '<p class="result-text">好的，已经配置上了。您说说案件情况吧，原被告双方、主要争议点，简单说就行，我来帮您梳理。</p>';
+    // Add 庭审辅助专家 to sidebar
+    addExpertToSidebar(LEGAL_EXPERTS[2]);
+    doScroll();
+  }, delay + 400);
 
   currentPhase = 'done';
+}
+
+function addExpertToSidebar(expert) {
+  const sidebarContent = document.querySelector('.sidebar-content');
+  const sidebarBottom = sidebarContent?.querySelector('.sidebar-bottom');
+  if (!sidebarContent || !sidebarBottom) return;
+
+  const block = document.createElement('section');
+  block.className = 'agent-block';
+  block.innerHTML = `
+    <div class="agent-card" data-agent="${escapeHtml(expert.agentKey)}">
+      <div class="agent-avatar-wrap" style="background: ${escapeHtml(expert.agentColor)};">
+        <div class="agent-avatar-clip">
+          <img src="${escapeHtml(expert.agentAvatar)}" alt="" />
+        </div>
+      </div>
+      <span class="agent-copy">
+        <strong>${escapeHtml(expert.name)}</strong>
+        <small>${escapeHtml(expert.agentDesc)}</small>
+      </span>
+    </div>
+    <nav class="history-list is-hidden" data-agent="${escapeHtml(expert.agentKey)}"></nav>
+  `;
+  sidebarContent.insertBefore(block, sidebarBottom);
+
+  const card = block.querySelector('.agent-card');
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.agent-card').forEach(c => c.classList.remove('is-active'));
+    card.classList.add('is-active');
+    document.querySelectorAll('.history-list').forEach(l => l.classList.add('is-hidden'));
+    block.querySelector('.history-list')?.classList.remove('is-hidden');
+  });
 }
 
 // ── Onboarding Conversation (天禧老用户首次进入) ─────────────────
@@ -3874,7 +4017,7 @@ document.querySelectorAll('.quick-card').forEach((card, i) => {
   const demos = ['帮我定个提醒任务', '点名龙虾帮忙', '快速入门', '设置一个定时任务'];
 
   card.addEventListener('click', () => {
-    if (title === '一键成军') {
+    if (title === '开箱模拟') {
       showTeamBuildingConversation();
       return;
     }

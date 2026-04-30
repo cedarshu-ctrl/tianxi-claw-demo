@@ -3414,13 +3414,13 @@ textarea {
 /* ── Agent Recommendation Cards ──────────────────────── */
 
 .agent-rec-cards {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
   width: 100%;
 }
 
 .agent-rec-card {
-  flex: 1 1 0;
   min-width: 0;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
