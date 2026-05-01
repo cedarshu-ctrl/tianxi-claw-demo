@@ -453,6 +453,27 @@ textarea {
   object-fit: cover;
 }
 
+.agent-avatar-emoji {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.agent-new-dot {
+  position: absolute;
+  right: -1px;
+  top: -1px;
+  width: 8px;
+  height: 8px;
+  background: #ef4444;
+  border-radius: 50%;
+  border: 1.5px solid #0a0a0a;
+  z-index: 2;
+}
+
 .agent-copy {
   flex-direction: column;
   min-width: 0;

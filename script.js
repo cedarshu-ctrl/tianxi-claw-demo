@@ -3329,8 +3329,9 @@ function addStudentExpertToSidebar(expert) {
   studentExpertsAdded.add(expert.agentKey);
 
   const sidebarContent = document.querySelector('.sidebar-content');
-  const sidebarBottom = sidebarContent?.querySelector('.sidebar-bottom');
-  if (!sidebarContent || !sidebarBottom) return;
+  // Insert after the first agent-block (虾管家), so new expert becomes 2nd
+  const firstBlock = sidebarContent?.querySelector('.agent-block');
+  if (!sidebarContent || !firstBlock) return;
 
   const block = document.createElement('section');
   block.className = 'agent-block';
@@ -3338,9 +3339,8 @@ function addStudentExpertToSidebar(expert) {
   block.innerHTML = `
     <div class="agent-card" data-agent="${escapeHtml(expert.agentKey)}">
       <div class="agent-avatar-wrap" style="background: ${escapeHtml(expert.agentColor)};">
-        <div class="agent-avatar-clip">
-          <img src="${escapeHtml(expert.agentAvatar)}" alt="" />
-        </div>
+        <span class="agent-avatar-emoji">${expert.icon}</span>
+        <span class="agent-new-dot"></span>
       </div>
       <span class="agent-copy">
         <strong>${escapeHtml(expert.name)}</strong>
@@ -3349,7 +3349,8 @@ function addStudentExpertToSidebar(expert) {
     </div>
     <nav class="history-list is-hidden" data-agent="${escapeHtml(expert.agentKey)}"></nav>
   `;
-  sidebarContent.insertBefore(block, sidebarBottom);
+  // Insert right after firstBlock
+  firstBlock.insertAdjacentElement('afterend', block);
 
   const card = block.querySelector('.agent-card');
   card.addEventListener('click', () => {
@@ -3357,11 +3358,16 @@ function addStudentExpertToSidebar(expert) {
     card.classList.add('is-active');
     document.querySelectorAll('.history-list').forEach(l => l.classList.add('is-hidden'));
     block.querySelector('.history-list')?.classList.remove('is-hidden');
+    // Remove red dot on click
+    block.querySelector('.agent-new-dot')?.remove();
   });
 }
 
 function addAllStudentExpertsToSidebar() {
-  STUDENT_EXPERTS.forEach(e => addStudentExpertToSidebar(e));
+  const toAdd = STUDENT_EXPERTS.filter(e => !studentExpertsAdded.has(e.agentKey));
+  toAdd.forEach((expert, i) => {
+    setTimeout(() => addStudentExpertToSidebar(expert), i * 300);
+  });
 }
 
 let studentConversationActive = false;
