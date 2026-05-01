@@ -623,10 +623,18 @@ document.getElementById('history-legal-demo')?.addEventListener('click', () => {
   showTeamBuildingConversation();
 });
 
+// Student demo history entry
+document.getElementById('history-student-demo')?.addEventListener('click', () => {
+  document.querySelectorAll('.history-item').forEach(i => i.classList.remove('is-current'));
+  document.getElementById('history-student-demo').classList.add('is-current');
+  showStudentConversation();
+});
+
 // History item click — switch active
 document.querySelectorAll('.history-item').forEach(item => {
   item.addEventListener('click', () => {
     if (item.id === 'history-legal-demo') return;
+    if (item.id === 'history-student-demo') return;
 
     document.querySelectorAll('.history-item').forEach(i => i.classList.remove('is-current'));
     item.classList.add('is-current');
@@ -2420,11 +2428,34 @@ function startConversation(text) {
   }, 500);
 }
 
+function handleStudentSend(text) {
+  studentConversationActive = false;
+  const before = studentExpertsAdded.size;
+  addAllStudentExpertsToSidebar();
+  const added = studentExpertsAdded.size - before;
+  const total = STUDENT_EXPERTS.length;
+
+  appendMessage(createUserBubble(text));
+
+  const reply = document.createElement('div');
+  reply.className = 'result-section';
+  reply.style.opacity = '1';
+  const newCount = added > 0 ? added : total;
+  reply.innerHTML =
+    `<p class="result-text">好的，已全部配置完成。学霸后援团 ${total} 位成员已就位，在左侧边栏可以随时找到他们。</p>` +
+    `<p class="result-text">有什么需要直接说，我们随时开工。</p>`;
+  setTimeout(() => appendMessage(reply), 400);
+}
+
 // Send button
 document.querySelector('.send-button')?.addEventListener('click', () => {
   const text = getPromptPlainText().trim();
   if (!text) return;
   clearPrompt();
+  if (studentConversationActive) {
+    handleStudentSend(text);
+    return;
+  }
   startConversation(text);
 });
 
@@ -2434,6 +2465,10 @@ document.getElementById('composer-form')?.addEventListener('submit', e => {
   const text = getPromptPlainText().trim();
   if (!text) return;
   clearPrompt();
+  if (studentConversationActive) {
+    handleStudentSend(text);
+    return;
+  }
   startConversation(text);
 });
 
@@ -2514,6 +2549,10 @@ document.getElementById('prompt-input')?.addEventListener('keydown', e => {
     const text = getPromptPlainText().trim();
     if (!text) return;
     clearPrompt();
+    if (studentConversationActive) {
+      handleStudentSend(text);
+      return;
+    }
     startConversation(text);
     return;
   }
@@ -3267,6 +3306,107 @@ function addExpertToSidebar(expert) {
     document.querySelectorAll('.history-list').forEach(l => l.classList.add('is-hidden'));
     block.querySelector('.history-list')?.classList.remove('is-hidden');
   });
+}
+
+// ── Student Conversation (学霸后援团) ─────────────────────────────
+
+const STUDENT_EXPERTS = [
+  { icon: '📖', name: '预习官',     agentKey: 'student-yuxiguan',   agentColor: '#eff6ff', agentAvatar: './icon/figma/4929ce66-3cb1-4b11-b265-7957898d4503.png', desc: '课前生成预习卡片，推送本节课最值得关注的重点' },
+  { icon: '🎯', name: '考点狙击手', agentKey: 'student-kaodian',    agentColor: '#fef9c3', agentAvatar: './icon/figma/53092936-2e60-4cc2-bbf0-1caafd87d810.png', desc: '结合课件、教材，提炼真正的重点与考点' },
+  { icon: '🔧', name: '作业拆解师', agentKey: 'student-zuoye',      agentColor: '#f0fdf4', agentAvatar: './icon/figma/61da691c-bfe5-4da7-a499-c38aa4bb1bfe.png', desc: '理工类出代码示例与例题变体，文科类生成论述框架与课堂发言提纲' },
+  { icon: '📝', name: '论文全程官', agentKey: 'student-lunwen',     agentColor: '#fdf4ff', agentAvatar: './icon/figma/a3d8d6f5-e399-4108-be4b-06175be4e067.png', desc: '选题、文献检索、提纲搭建、参考文献整理、结构查漏一条龙' },
+  { icon: '✍️', name: '学术写作师', agentKey: 'student-xueshu',     agentColor: '#ecfdf5', agentAvatar: './icon/figma/bdd4dc24-5b5f-4d23-93d7-feff0d68bbc7.png', desc: '优化摘要、引言、方法、结论，统一术语与行文风格，提升文稿质量' },
+  { icon: '💻', name: '论文代码官', agentKey: 'student-daima',      agentColor: '#fff7ed', agentAvatar: './icon/figma/c308e758-2811-46c3-9290-95da4a7d1345.png', desc: '把论文想法转化为可运行代码，跑通具体方案与完整系统' },
+  { icon: '🚒', name: '答辩救火队', agentKey: 'student-dabian',     agentColor: '#fef2f2', agentAvatar: './icon/figma/36873bbb-eb65-4178-83af-dbe0044be520.png', desc: '整合文献、实验结果、导师反馈，压成答辩汇报' },
+  { icon: '🎤', name: '汇报整合官', agentKey: 'student-huibao',     agentColor: '#f0f9ff', agentAvatar: './icon/figma/195725a2-e04d-49d9-aefb-4a57647f371f.png', desc: '将论文想法转化为可演示的方案，协助跑通完整汇报流程' },
+];
+
+// Track which student experts have been added to sidebar
+const studentExpertsAdded = new Set();
+
+function addStudentExpertToSidebar(expert) {
+  if (studentExpertsAdded.has(expert.agentKey)) return;
+  studentExpertsAdded.add(expert.agentKey);
+
+  const sidebarContent = document.querySelector('.sidebar-content');
+  const sidebarBottom = sidebarContent?.querySelector('.sidebar-bottom');
+  if (!sidebarContent || !sidebarBottom) return;
+
+  const block = document.createElement('section');
+  block.className = 'agent-block';
+  block.dataset.agentKey = expert.agentKey;
+  block.innerHTML = `
+    <div class="agent-card" data-agent="${escapeHtml(expert.agentKey)}">
+      <div class="agent-avatar-wrap" style="background: ${escapeHtml(expert.agentColor)};">
+        <div class="agent-avatar-clip">
+          <img src="${escapeHtml(expert.agentAvatar)}" alt="" />
+        </div>
+      </div>
+      <span class="agent-copy">
+        <strong>${escapeHtml(expert.name)}</strong>
+        <small>${escapeHtml(expert.desc)}</small>
+      </span>
+    </div>
+    <nav class="history-list is-hidden" data-agent="${escapeHtml(expert.agentKey)}"></nav>
+  `;
+  sidebarContent.insertBefore(block, sidebarBottom);
+
+  const card = block.querySelector('.agent-card');
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.agent-card').forEach(c => c.classList.remove('is-active'));
+    card.classList.add('is-active');
+    document.querySelectorAll('.history-list').forEach(l => l.classList.add('is-hidden'));
+    block.querySelector('.history-list')?.classList.remove('is-hidden');
+  });
+}
+
+function addAllStudentExpertsToSidebar() {
+  STUDENT_EXPERTS.forEach(e => addStudentExpertToSidebar(e));
+}
+
+let studentConversationActive = false;
+
+async function showStudentConversation() {
+  if (!conversationStarted) conversationStarted = true;
+  showConversation();
+  conversationThread.innerHTML = '';
+  studentConversationActive = true;
+
+  const doScroll = () => {
+    const s = document.getElementById('main-stage-scroll');
+    if (s) s.scrollTop = s.scrollHeight;
+  };
+
+  const card1 = document.createElement('div');
+  card1.className = 'result-section';
+  card1.style.opacity = '1';
+  card1.innerHTML = '<p class="result-text">加载中...</p>';
+  appendMessage(card1);
+
+  const expertCardsHtml = STUDENT_EXPERTS.map((e) => `
+    <div class="agent-rec-card student-expert-card" data-agent-key="${escapeHtml(e.agentKey)}">
+      <div class="agent-rec-card-header">
+        <span class="agent-rec-card-icon">${e.icon}</span>
+        <span class="agent-rec-card-name">${escapeHtml(e.name)}</span>
+        <span class="student-expert-add-btn" data-agent-key="${escapeHtml(e.agentKey)}">添加</span>
+      </div>
+      <div class="agent-rec-card-section">
+        <span class="agent-rec-card-value">${escapeHtml(e.desc)}</span>
+      </div>
+    </div>
+  `).join('');
+
+  setTimeout(() => {
+    card1.innerHTML =
+      '<p class="result-text">嗨，我是<strong>天禧 Claw</strong>。</p>' +
+      '<p class="result-text">很高兴认识您——从专属AI工作台的设置了解到您是一名在校学生，从您点进来的这一刻起，我就已经在想怎么帮到您了。</p>' +
+      '<p class="result-text">大学这段时间，说实话并不轻松。课听不懂、作业卡壳、考试周焦虑，这些时刻几乎每个人都经历过。我虽没办法替您上课、替您考试，但我可以一直在您身边——听不懂的时候帮您讲透，卡住的时候帮您捋清，考前帮您把重点理明白。</p>' +
+      '<p class="result-text">另外，我还为您备了一支专家团队——<strong>「学霸后援团」</strong>。他们各有专精，我遇到搞不定的事会直接调度他们上场。成员一共 8 位：</p>' +
+      `<div class="agent-rec-cards">${expertCardsHtml}</div>` +
+      '<p class="result-text">想了解某位成员的具体能力，告诉我就行；如果觉得都用得上，回复<strong>「全部添加」</strong>，我来帮您配置到位。</p>' +
+      '<p class="result-text">期待您的指示。</p>';
+    doScroll();
+  }, 300);
 }
 
 // ── Onboarding Conversation (天禧老用户首次进入) ─────────────────
@@ -4297,5 +4437,19 @@ if (conversationThread) {
     if (!el || el.classList.contains('is-installed')) return;
     el.textContent = '已安装';
     el.classList.add('is-installed');
+  });
+}
+
+// ─ Student Expert Add Button Handler ─────────────────
+if (conversationThread) {
+  conversationThread.addEventListener('click', (e) => {
+    const btn = e.target.closest('.student-expert-add-btn');
+    if (!btn || btn.classList.contains('is-added')) return;
+    const key = btn.dataset.agentKey;
+    const expert = STUDENT_EXPERTS.find(ex => ex.agentKey === key);
+    if (!expert) return;
+    btn.textContent = '已添加';
+    btn.classList.add('is-added');
+    addStudentExpertToSidebar(expert);
   });
 }

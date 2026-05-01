@@ -3505,6 +3505,26 @@ textarea {
   cursor: default;
 }
 
+.student-expert-add-btn {
+  margin-left: auto;
+  font-size: 12px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 6px;
+  transition: all 200ms ease;
+  flex-shrink: 0;
+}
+.student-expert-add-btn:hover {
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.08);
+}
+.student-expert-add-btn.is-added {
+  color: rgba(99, 200, 140, 0.75);
+  cursor: default;
+}
+
 /* ── Skill Recommendation Cards ──────────────────────── */
 
 .skill-rec-list {
