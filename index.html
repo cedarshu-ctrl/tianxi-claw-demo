@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=63" />
+    <link rel="stylesheet" href="./styles.css?v=64" />
   </head>
   <body>
     <main class="app-shell">
@@ -104,52 +104,96 @@
 
               <div class="sidebar-content">
                 <section class="agent-block">
-                  <div class="agent-card is-active" data-agent="xiaguangjia">
+                  <div class="agent-card is-active" data-agent="xiaotian">
                     <div class="agent-avatar-wrap" style="background: #fee2e2;">
                       <div class="agent-avatar-clip">
                         <img src="./icon/figma/6e7f35b4-698d-4cbc-8548-89e49d2d6816.png" alt="" />
                       </div>
                     </div>
                     <span class="agent-copy">
-                      <strong>虾管家</strong>
-                      <small>龙虾小管家，搞不定时就找他</small>
+                      <strong>小天</strong>
+                      <small>开箱即用，越用越强，7x24不断线</small>
                     </span>
                   </div>
 
-                  <nav class="history-list" data-agent="xiaguangjia">
+                  <nav class="history-list" data-agent="xiaotian">
                     <div class="history-item" id="history-student-demo">
                       <img class="history-icon" src="./icon/chat-bubble.svg" alt="" />
-                      <span>学霸后援团配置</span>
+                      <span>嗯，我是小天</span>
                     </div>
                     <div class="history-item" id="history-legal-demo">
                       <img class="history-icon" src="./icon/chat-bubble.svg" alt="" />
-                      <span>开箱模拟</span>
-                    </div>
-                    <div class="history-item" data-hist-idx="0">
-                      <img class="history-icon" src="./icon/chat-bubble.svg" alt="" />
-                      <span>第一次使用，帮我初始化</span>
-                    </div>
-                    <div class="history-item" data-hist-idx="1">
-                      <img class="history-icon" src="./icon/chat-bubble.svg" alt="" />
-                      <span>什么是第一性原理？</span>
+                      <span>帮我把智能体广场里所有...</span>
                     </div>
                   </nav>
+
+                  <div class="agent-card secondary-agent" id="sidebar-agent-team" data-agent="agent-team">
+                    <div class="agent-avatar-wrap" style="background: #fef3c7;">
+                      <div class="agent-avatar-clip">
+                        <img src="./icon/股市行情分析所.png" alt="" />
+                      </div>
+                    </div>
+                    <span class="agent-copy">
+                      <strong>股市投研分析队</strong>
+                      <small>多 Agent 协作，深度研判市场</small>
+                    </span>
+                  </div>
+
+                  <div class="agent-card secondary-agent" data-agent="data-analyst">
+                    <div class="agent-avatar-wrap" style="background: #ede9fe;">
+                      <div class="agent-avatar-clip">
+                        <img src="./icon/figma/a3d8d6f5-e399-4108-be4b-06175be4e067.png" alt="" />
+                      </div>
+                    </div>
+                    <span class="agent-copy">
+                      <strong>高级数据分析师</strong>
+                      <small>说句话就能出数据图表，不...</small>
+                    </span>
+                  </div>
+
+                  <div class="agent-card secondary-agent" data-agent="project-advisor">
+                    <div class="agent-avatar-wrap" style="background: #fef9c3;">
+                      <div class="agent-avatar-clip">
+                        <img src="./icon/figma/195725a2-e04d-49d9-aefb-4a57647f371f.png" alt="" />
+                      </div>
+                    </div>
+                    <span class="agent-copy">
+                      <strong>项目交付顾问</strong>
+                      <small>帮你规划项目排期、跟踪进...</small>
+                    </span>
+                  </div>
                 </section>
 
                 <div class="sidebar-bottom">
-                  <div class="create-agent-button">
-                    <img src="./icon/plus.svg" alt="" />
-                    <span>新建一只虾</span>
+                  <div class="sidebar-create-row">
+                    <div class="create-agent-button" id="create-agent-btn">
+                      <img src="./icon/plus.svg" alt="" />
+                      <span>新建智能体</span>
+                    </div>
+                    <div class="create-team-button" id="create-team-btn" title="新建 Agent 团队">
+                      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6.5 1v11M1 6.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                      <span>新建团队</span>
+                    </div>
                   </div>
 
                   <nav class="sidebar-links">
+                    <div class="sidebar-link" id="sidebar-agent-market">
+                      <img src="./icon/gear.svg" alt="" />
+                      <span>智能体广场</span>
+                    </div>
                     <div class="sidebar-link" id="sidebar-skill-market">
                       <img src="./icon/gear.svg" alt="" />
                       <span>技能广场</span>
                     </div>
                     <div class="sidebar-link" id="sidebar-timer-task">
                       <img src="./icon/clock.svg" alt="" />
-                      <span>定时任务</span>
+                      <span>任务中心</span>
+                    </div>
+                    <div class="sidebar-link" id="sidebar-subscription">
+                      <img src="./icon/clock.svg" alt="" />
+                      <span>订阅管理</span>
                     </div>
                   </nav>
                 </div>
@@ -191,6 +235,7 @@
                   <div id="partial-skills-market"></div>
                   <div id="partial-modals"></div>
                   <div id="partial-conversation"></div>
+                  <div id="partial-agent-team"></div>
                 </div>
               </div>
 
@@ -201,6 +246,169 @@
           </div>
 
           <div id="partial-panels"></div>
+
+          <!-- 新建 Agent 团队弹窗 -->
+          <div class="create-team-overlay" id="create-team-overlay" style="display:none;">
+            <div class="create-team-modal">
+              <div class="create-team-modal-header">
+                <span class="create-team-modal-title">新建 Agent 团队</span>
+                <button class="create-team-modal-close" id="create-team-close" type="button">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="rgba(255,255,255,0.46)" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+
+              <!-- 团队名称 -->
+              <div class="create-team-name-row">
+                <div class="create-team-icon-pick" id="create-team-icon-pick">🚀</div>
+                <input class="create-team-name-input" id="create-team-name-input" type="text" placeholder="给团队起个名字…" maxlength="20" />
+              </div>
+
+              <!-- 成员选择：两列并排 -->
+              <div class="create-team-members-wrap">
+
+                <!-- 左列：已安装 -->
+                <div class="create-team-col">
+                  <div class="create-team-col-title">已安装</div>
+                  <div class="create-team-agent-list">
+
+                    <div class="create-team-agent-item" data-agent-id="xiaotian">
+                      <div class="cta-avatar" style="background:#fee2e2;">
+                        <img src="./icon/figma/6e7f35b4-698d-4cbc-8548-89e49d2d6816.png" alt="" />
+                      </div>
+                      <div class="cta-info">
+                        <span class="cta-name">小天</span>
+                        <span class="cta-desc">全能助手</span>
+                      </div>
+                      <button class="cta-add-btn" type="button">+</button>
+                    </div>
+
+                    <div class="create-team-agent-item" data-agent-id="data-analyst">
+                      <div class="cta-avatar" style="background:#ede9fe;">
+                        <img src="./icon/figma/a3d8d6f5-e399-4108-be4b-06175be4e067.png" alt="" />
+                      </div>
+                      <div class="cta-info">
+                        <span class="cta-name">高级数据分析师</span>
+                        <span class="cta-desc">数据洞察·图表</span>
+                      </div>
+                      <button class="cta-add-btn" type="button">+</button>
+                    </div>
+
+                    <div class="create-team-agent-item" data-agent-id="project-advisor">
+                      <div class="cta-avatar" style="background:#fef9c3;">
+                        <img src="./icon/figma/195725a2-e04d-49d9-aefb-4a57647f371f.png" alt="" />
+                      </div>
+                      <div class="cta-info">
+                        <span class="cta-name">项目交付顾问</span>
+                        <span class="cta-desc">进度跟踪·规划</span>
+                      </div>
+                      <button class="cta-add-btn" type="button">+</button>
+                    </div>
+
+                    <div class="create-team-agent-item" data-agent-id="agudingpan">
+                      <div class="cta-avatar" style="background:#fef3c7;">
+                        <img src="./icon/agudingpan.png" alt="" />
+                      </div>
+                      <div class="cta-info">
+                        <span class="cta-name">A股盯盘师</span>
+                        <span class="cta-desc">盘口分析·异动预警</span>
+                      </div>
+                      <button class="cta-add-btn" type="button">+</button>
+                    </div>
+
+                    <div class="create-team-agent-item" data-agent-id="gupiaozhenduan">
+                      <div class="cta-avatar" style="background:#fce7f3;">
+                        <img src="./icon/gupiaozhenduan.png" alt="" />
+                      </div>
+                      <div class="cta-info">
+                        <span class="cta-name">股票诊断师</span>
+                        <span class="cta-desc">基本面·技术面</span>
+                      </div>
+                      <button class="cta-add-btn" type="button">+</button>
+                    </div>
+
+                  </div>
+                </div>
+
+                <!-- 右列：广场推荐 -->
+                <div class="create-team-col">
+                  <div class="create-team-col-title">广场推荐</div>
+                  <div class="create-team-agent-list">
+
+                    <div class="create-team-agent-item" data-agent-id="rec-legal">
+                      <div class="cta-avatar" style="background:#d1fae5;">
+                        <img src="./icon/figma/53092936-2e60-4cc2-bbf0-1caafd87d810.png" alt="" />
+                      </div>
+                      <div class="cta-info">
+                        <span class="cta-name">法律合规顾问</span>
+                        <span class="cta-desc">合同审查·风控</span>
+                      </div>
+                      <button class="cta-add-btn" type="button">+</button>
+                    </div>
+
+                    <div class="create-team-agent-item" data-agent-id="rec-macro">
+                      <div class="cta-avatar" style="background:#dbeafe;">
+                        <img src="./icon/hongguanfenxi.png" alt="" />
+                      </div>
+                      <div class="cta-info">
+                        <span class="cta-name">宏观经济分析师</span>
+                        <span class="cta-desc">经济周期·政策解读</span>
+                      </div>
+                      <button class="cta-add-btn" type="button">+</button>
+                    </div>
+
+                    <div class="create-team-agent-item" data-agent-id="rec-fund">
+                      <div class="cta-avatar" style="background:#d1fae5;">
+                        <img src="./icon/jijinpeizhi.png" alt="" />
+                      </div>
+                      <div class="cta-info">
+                        <span class="cta-name">基金配置顾问</span>
+                        <span class="cta-desc">组合优化·风险平衡</span>
+                      </div>
+                      <button class="cta-add-btn" type="button">+</button>
+                    </div>
+
+                    <div class="create-team-agent-item" data-agent-id="rec-content">
+                      <div class="cta-avatar" style="background:#fee2e2;">
+                        <img src="./icon/figma/6e7f35b4-698d-4cbc-8548-89e49d2d6816.png" alt="" />
+                      </div>
+                      <div class="cta-info">
+                        <span class="cta-name">内容策划师</span>
+                        <span class="cta-desc">爆款文案·选题策划</span>
+                      </div>
+                      <button class="cta-add-btn" type="button">+</button>
+                    </div>
+
+                    <div class="create-team-agent-item" data-agent-id="rec-hr">
+                      <div class="cta-avatar" style="background:#ede9fe;">
+                        <img src="./icon/figma/a3d8d6f5-e399-4108-be4b-06175be4e067.png" alt="" />
+                      </div>
+                      <div class="cta-info">
+                        <span class="cta-name">HR 招聘专家</span>
+                        <span class="cta-desc">JD撰写·简历筛选</span>
+                      </div>
+                      <button class="cta-add-btn" type="button">+</button>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- 已选预览 -->
+              <div class="create-team-selected-wrap" id="create-team-selected-wrap">
+                <span class="create-team-selected-label">已选成员</span>
+                <div class="create-team-selected-list" id="create-team-selected-list">
+                  <span class="create-team-empty-hint" id="create-team-empty-hint">暂未选择，至少选 1 位</span>
+                </div>
+              </div>
+
+              <!-- 底部操作 -->
+              <div class="create-team-footer">
+                <button class="create-team-btn-cancel" id="create-team-cancel" type="button">取消</button>
+                <button class="create-team-btn-confirm" id="create-team-confirm" type="button" disabled>确定，组建团队</button>
+              </div>
+            </div>
+          </div>
 
         </div>
       </section>
@@ -216,6 +424,7 @@
         ['partial-composer',       'partials/composer.html'],
         ['partial-preview-panel',  'partials/preview-panel.html'],
         ['partial-panels',         'partials/panels.html'],
+        ['partial-agent-team',     'partials/agent-team.html'],
       ];
 
       await Promise.all(partials.map(async ([id, url]) => {
@@ -226,7 +435,7 @@
       }));
 
       const script = document.createElement('script');
-      script.src = './script.js?v=56';
+      script.src = './script.js?v=57';
       document.body.appendChild(script);
     })();
     </script>

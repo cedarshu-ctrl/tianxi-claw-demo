@@ -14,14 +14,14 @@ const allSideBtns = [btnHistory, btnAgentDetail];
 // Track currently selected agent for agent-detail-panel
 let currentSelectedAgent = {
   avatar: './icon/figma/6e7f35b4-698d-4cbc-8548-89e49d2d6816.png',
-  name: '虾管家',
-  desc: '龙虾小管家，搞不定时就找他',
-  agentKey: 'xiaguangjia',
+  name: '小天',
+  desc: '开箱即用，越用越强，7x24不断线',
+  agentKey: 'xiaotian',
 };
 
 // Skills for each agent
 const AGENT_SKILLS = {
-  xiaguangjia: [
+  xiaotian: [
     { name: '热点资讯自动汇总', icon: './icon/figma/c308e758-2811-46c3-9290-95da4a7d1345.png' },
     { name: '重复文件差异性对比', icon: './icon/figma/61da691c-bfe5-4da7-a499-c38aa4bb1bfe.png' },
     { name: '图文素材自动匹配', icon: './icon/figma/4929ce66-3cb1-4b11-b265-7957898d4503.png' },
@@ -56,8 +56,8 @@ function updateAgentDetailPanel() {
   // Update skills list
   const skillList = agentDetailPanel?.querySelector('.skill-list');
   if (!skillList) return;
-  const agentKey = currentSelectedAgent.agentKey || 'xiaguangjia';
-  const skills = AGENT_SKILLS[agentKey] || AGENT_SKILLS.xiaguangjia;
+  const agentKey = currentSelectedAgent.agentKey || 'xiaotian';
+  const skills = AGENT_SKILLS[agentKey] || AGENT_SKILLS.xiaotian;
   skillList.innerHTML = skills.map((s, i) =>
     `<div class="skill-item${i === 0 ? ' skill-item-highlight' : ''}">` +
     `<img class="skill-item-icon" src="${escapeHtml(s.icon)}" alt="" />` +
@@ -96,6 +96,14 @@ btnHistory?.addEventListener('click', () => openSidePanel(historyPanel, btnHisto
 btnAgentDetail?.addEventListener('click', () => openSidePanel(agentDetailPanel, btnAgentDetail));
 document.getElementById('history-close')?.addEventListener('click', () => closeSidePanel(historyPanel, btnHistory));
 document.getElementById('agent-detail-close')?.addEventListener('click', () => closeSidePanel(agentDetailPanel, btnAgentDetail));
+
+// ── Skill recommendation card install button ──────────────
+const recInstallBtn = document.getElementById('quick-card-rec-install-btn');
+recInstallBtn?.addEventListener('click', () => {
+  if (recInstallBtn.classList.contains('is-installed')) return;
+  recInstallBtn.classList.add('is-installed');
+  recInstallBtn.textContent = '✓ 已安装';
+});
 
 // "+" button in skill-section-header opens a small list popover (Figma 3618:206193 / 3618:206746)
 let addSkillListEl = null;
@@ -726,7 +734,7 @@ function extractAgentInfo(card) {
   const avatarImg = card.querySelector('img.agent-avatar, .agent-avatar-clip img');
   const nameEl = card.querySelector('.agent-copy strong, .agent-copy b');
   const descEl = card.querySelector('.agent-copy small');
-  const agentKey = card.dataset?.agent || 'xiaguangjia';
+  const agentKey = card.dataset?.agent || 'xiaotian';
   return {
     avatar: avatarImg?.src || '',
     name: nameEl?.textContent || '未知虾',
@@ -737,6 +745,14 @@ function extractAgentInfo(card) {
 
 document.querySelectorAll('.agent-card, .secondary-agent').forEach(card => {
   card.addEventListener('click', () => {
+    // Agent Team card — navigate to team page instead
+    if (card.dataset?.agent === 'agent-team') {
+      document.querySelectorAll('.agent-card, .secondary-agent').forEach(c => c.classList.remove('is-active'));
+      card.classList.add('is-active');
+      navigateTo('agent-team');
+      return;
+    }
+
     document.querySelectorAll('.agent-card, .secondary-agent').forEach(c => c.classList.remove('is-active'));
     card.classList.add('is-active');
 
@@ -806,6 +822,7 @@ function renderPage(page) {
   const welcomePanel = document.getElementById('welcome-panel');
   const thread = document.getElementById('conversation-thread');
   const skillsMarket = document.getElementById('skills-market-page');
+  const agentTeamPage = document.getElementById('agent-team-page');
   const scroll = document.getElementById('main-stage-scroll');
   const composer = document.getElementById('composer-form');
   const topTip = document.querySelector('.top-tip');
@@ -815,9 +832,10 @@ function renderPage(page) {
     welcomePanel.style.display = 'flex';
     thread.style.display = 'none';
     if (skillsMarket) skillsMarket.style.display = 'none';
+    if (agentTeamPage) agentTeamPage.style.display = 'none';
     if (composer) composer.style.display = '';
     if (topTip) topTip.style.display = '';
-    if (mainStage) mainStage.classList.remove('is-skills-market');
+    if (mainStage) { mainStage.classList.remove('is-skills-market'); mainStage.classList.remove('is-agent-team'); }
     if (scroll) {
       scroll.style.justifyContent = 'flex-end';
       scroll.style.paddingTop = '60px';
@@ -832,9 +850,10 @@ function renderPage(page) {
     welcomePanel.style.display = 'none';
     thread.style.display = 'flex';
     if (skillsMarket) skillsMarket.style.display = 'none';
+    if (agentTeamPage) agentTeamPage.style.display = 'none';
     if (composer) composer.style.display = '';
     if (topTip) topTip.style.display = '';
-    if (mainStage) mainStage.classList.remove('is-skills-market');
+    if (mainStage) { mainStage.classList.remove('is-skills-market'); mainStage.classList.remove('is-agent-team'); }
     if (scroll) {
       scroll.style.justifyContent = 'flex-start';
       scroll.style.paddingTop = '20px';
@@ -843,14 +862,27 @@ function renderPage(page) {
     welcomePanel.style.display = 'none';
     thread.style.display = 'none';
     if (skillsMarket) skillsMarket.style.display = 'block';
+    if (agentTeamPage) agentTeamPage.style.display = 'none';
     if (composer) composer.style.display = 'none';
     if (topTip) topTip.style.display = 'none';
-    if (mainStage) mainStage.classList.add('is-skills-market');
+    if (mainStage) { mainStage.classList.add('is-skills-market'); mainStage.classList.remove('is-agent-team'); }
     if (scroll) {
       scroll.style.justifyContent = 'flex-start';
       scroll.style.paddingTop = '0';
     }
     initSkillPkgModules();
+  } else if (page === 'agent-team') {
+    welcomePanel.style.display = 'none';
+    thread.style.display = 'none';
+    if (skillsMarket) skillsMarket.style.display = 'none';
+    if (agentTeamPage) agentTeamPage.style.display = 'block';
+    if (composer) composer.style.display = 'none';
+    if (topTip) topTip.style.display = 'none';
+    if (mainStage) { mainStage.classList.remove('is-skills-market'); mainStage.classList.add('is-agent-team'); }
+    if (scroll) {
+      scroll.style.justifyContent = 'flex-start';
+      scroll.style.paddingTop = '0';
+    }
   }
 }
 
@@ -3311,14 +3343,14 @@ function addExpertToSidebar(expert) {
 // ── Student Conversation (学霸后援团) ─────────────────────────────
 
 const STUDENT_EXPERTS = [
-  { icon: '📖', name: '预习官',     agentKey: 'student-yuxiguan',   agentColor: '#eff6ff', agentAvatar: './icon/figma/4929ce66-3cb1-4b11-b265-7957898d4503.png', desc: '课前生成预习卡片，推送本节课最值得关注的重点' },
-  { icon: '🎯', name: '考点狙击手', agentKey: 'student-kaodian',    agentColor: '#fef9c3', agentAvatar: './icon/figma/53092936-2e60-4cc2-bbf0-1caafd87d810.png', desc: '结合课件、教材，提炼真正的重点与考点' },
-  { icon: '🔧', name: '作业拆解师', agentKey: 'student-zuoye',      agentColor: '#f0fdf4', agentAvatar: './icon/figma/61da691c-bfe5-4da7-a499-c38aa4bb1bfe.png', desc: '理工类出代码示例与例题变体，文科类生成论述框架与课堂发言提纲' },
-  { icon: '📝', name: '论文全程官', agentKey: 'student-lunwen',     agentColor: '#fdf4ff', agentAvatar: './icon/figma/a3d8d6f5-e399-4108-be4b-06175be4e067.png', desc: '选题、文献检索、提纲搭建、参考文献整理、结构查漏一条龙' },
-  { icon: '✍️', name: '学术写作师', agentKey: 'student-xueshu',     agentColor: '#ecfdf5', agentAvatar: './icon/figma/bdd4dc24-5b5f-4d23-93d7-feff0d68bbc7.png', desc: '优化摘要、引言、方法、结论，统一术语与行文风格，提升文稿质量' },
-  { icon: '💻', name: '论文代码官', agentKey: 'student-daima',      agentColor: '#fff7ed', agentAvatar: './icon/figma/c308e758-2811-46c3-9290-95da4a7d1345.png', desc: '把论文想法转化为可运行代码，跑通具体方案与完整系统' },
-  { icon: '🚒', name: '答辩救火队', agentKey: 'student-dabian',     agentColor: '#fef2f2', agentAvatar: './icon/figma/36873bbb-eb65-4178-83af-dbe0044be520.png', desc: '整合文献、实验结果、导师反馈，压成答辩汇报' },
-  { icon: '🎤', name: '汇报整合官', agentKey: 'student-huibao',     agentColor: '#f0f9ff', agentAvatar: './icon/figma/195725a2-e04d-49d9-aefb-4a57647f371f.png', desc: '将论文想法转化为可演示的方案，协助跑通完整汇报流程' },
+  { icon: '📚', name: '学习规划师',     agentKey: 'student-guihua',    agentColor: '#1e2a3a', agentAvatar: './icon/figma/4929ce66-3cb1-4b11-b265-7957898d4503.png', desc: '梳理学期节奏，规划每阶段的学习重心与优先级' },
+  { icon: '📄', name: '论文速读导师',   agentKey: 'student-sudu',      agentColor: '#1e2a3a', agentAvatar: './icon/figma/53092936-2e60-4cc2-bbf0-1caafd87d810.png', desc: '快速提炼论文核心论点与结构，省去逐字精读的时间' },
+  { icon: '🗂️', name: '资料整理大师',   agentKey: 'student-ziliao',    agentColor: '#1e2a3a', agentAvatar: './icon/figma/61da691c-bfe5-4da7-a499-c38aa4bb1bfe.png', desc: '课件、笔记、教材多源汇总，生成结构化知识清单' },
+  { icon: '🎯', name: '考前冲刺哥',     agentKey: 'student-chongci',   agentColor: '#1e2a3a', agentAvatar: './icon/figma/a3d8d6f5-e399-4108-be4b-06175be4e067.png', desc: '整合考点、梳理高频题型、生成冲刺复习计划' },
+  { icon: '🌐', name: '外语一对一私教', agentKey: 'student-waiyv',     agentColor: '#1e2a3a', agentAvatar: './icon/figma/bdd4dc24-5b5f-4d23-93d7-feff0d68bbc7.png', desc: '四六级专项突破，学术英文读写与口语表达陪练' },
+  { icon: '🔍', name: '论文猎手',       agentKey: 'student-lieshou',   agentColor: '#1e2a3a', agentAvatar: './icon/figma/c308e758-2811-46c3-9290-95da4a7d1345.png', desc: '梳理学期节奏，规划每阶段的学习重心与优先级' },
+  { icon: '📖', name: '预习官',         agentKey: 'student-yuxiguan',  agentColor: '#1e2a3a', agentAvatar: './icon/figma/36873bbb-eb65-4178-83af-dbe0044be520.png', desc: '课前生成预习卡片，提炼本节重点与预习问题' },
+  { icon: '🏹', name: '目标拆解教练',   agentKey: 'student-mubiao',    agentColor: '#1e2a3a', agentAvatar: './icon/figma/195725a2-e04d-49d9-aefb-4a57647f371f.png', desc: '把大目标拆成可执行的小任务，帮你一步步落地' },
 ];
 
 // Track which student experts have been added to sidebar
@@ -3390,29 +3422,73 @@ async function showStudentConversation() {
   appendMessage(card1);
 
   const expertCardsHtml = STUDENT_EXPERTS.map((e) => `
-    <div class="agent-rec-card student-expert-card" data-agent-key="${escapeHtml(e.agentKey)}">
-      <div class="agent-rec-card-header">
-        <span class="agent-rec-card-icon">${e.icon}</span>
-        <span class="agent-rec-card-name">${escapeHtml(e.name)}</span>
-        <span class="student-expert-add-btn" data-agent-key="${escapeHtml(e.agentKey)}">添加</span>
+    <div class="student-expert-card" data-agent-key="${escapeHtml(e.agentKey)}">
+      <div class="student-expert-card-avatar-wrap">
+        <img class="student-expert-card-avatar" src="${escapeHtml(e.agentAvatar)}" alt="" />
       </div>
-      <div class="agent-rec-card-section">
-        <span class="agent-rec-card-value">${escapeHtml(e.desc)}</span>
+      <div class="student-expert-card-info">
+        <span class="student-expert-card-name">${escapeHtml(e.name)}</span>
+        <span class="student-expert-card-desc">${escapeHtml(e.desc)}</span>
       </div>
     </div>
   `).join('');
 
   setTimeout(() => {
     card1.innerHTML =
-      '<p class="result-text">嗨，我是<strong>天禧 Claw</strong>。</p>' +
-      '<p class="result-text">很高兴认识您——从专属AI工作台的设置了解到您是一名在校学生，从您点进来的这一刻起，我就已经在想怎么帮到您了。</p>' +
-      '<p class="result-text">大学这段时间，说实话并不轻松。课听不懂、作业卡壳、考试周焦虑，这些时刻几乎每个人都经历过。我虽没办法替您上课、替您考试，但我可以一直在您身边——听不懂的时候帮您讲透，卡住的时候帮您捋清，考前帮您把重点理明白。</p>' +
-      '<p class="result-text">另外，我还为您备了一支专家团队——<strong>「学霸后援团」</strong>。他们各有专精，我遇到搞不定的事会直接调度他们上场。成员一共 8 位：</p>' +
-      `<div class="agent-rec-cards">${expertCardsHtml}</div>` +
-      '<p class="result-text">想了解某位成员的具体能力，告诉我就行；如果觉得都用得上，回复<strong>「全部添加」</strong>，我来帮您配置到位。</p>' +
-      '<p class="result-text">期待您的指示。</p>';
+      '<p class="result-text">嗨，我是小天，你的专属超能搭档 ✨</p>' +
+      '<p class="result-text">很高兴认识你～从知识库和专属工作台了解到你是一名在校学生，从你点进来的这一刻起，我就已经在想怎么帮到你了！</p>' +
+      '<p class="result-text">大学不轻松——课听不懂、作业卡壳、考试周焦虑，这些时刻谁都躲不过。从今天起，你不用一个人扛。</p>' +
+      '<ul class="student-intro-list">' +
+      '<li><span class="student-intro-phase">📋 课前</span><span class="student-intro-sep">｜</span>我帮你预习拆概念、串脉络、扫盲区，带着准备进课堂</li>' +
+      '<li><span class="student-intro-phase">💡 课中</span><span class="student-intro-sep">｜</span>我帮你实时记录，重点自动高亮、拍板书、拍讲义，听不懂随时问</li>' +
+      '<li><span class="student-intro-phase">🎯 课后</span><span class="student-intro-sep">｜</span>我会根据你的错题和笔记，生成专属模拟卷和复习计划</li>' +
+      '</ul>' +
+      '<p class="result-text">另外，我还给你准备了一支「学霸后援团」——各科专家随时待命，数学、编程、论文……哪里需要点哪里 💛</p>' +
+      '<p class="result-text">他们各有专长，我遇到搞不定的事会直接调度他们上场。成员一共8位：</p>' +
+      `<div class="student-expert-grid">${expertCardsHtml}</div>` +
+      '<div class="student-expert-bottom-bar">' +
+      '<div class="student-expert-bottom-left">' +
+      '<label class="student-expert-selectall" id="student-selectall-label">' +
+      '<div class="student-expert-selectall-cb" id="student-selectall-cb"></div>' +
+      '<span>全选</span>' +
+      '</label>' +
+      '<span class="student-expert-sep-bar">｜</span>' +
+      '<span class="student-expert-bulk-count">已选 0/8 位专家</span>' +
+      '</div>' +
+      '<div class="student-expert-bottom-right">' +
+      '<button class="student-expert-later-btn" type="button">稍后添加</button>' +
+      '<button class="student-expert-bulk-btn" type="button">一键添加</button>' +
+      '</div>' +
+      '</div>' +
+      '<p class="result-text">想了解某位成员的具体能力，告诉我就行；如果觉得都用得上，回复「全部添加」，我来帮您配置到位。</p>';
     doScroll();
+    updateStudentExpertBulkCount();
   }, 300);
+}
+
+function updateStudentExpertBulkCount() {
+  const cards = document.querySelectorAll('.student-expert-card');
+  const total = cards.length;
+  let checked = 0;
+  cards.forEach(c => {
+    if (c.classList.contains('is-checked') && !c.classList.contains('is-added')) checked++;
+  });
+  const countEl = document.querySelector('.student-expert-bulk-count');
+  if (countEl) countEl.textContent = `已选 ${checked}/${total} 位专家`;
+  const btn = document.querySelector('.student-expert-bulk-btn');
+  if (btn) {
+    if (checked > 0) {
+      btn.classList.remove('is-disabled');
+    } else {
+      btn.classList.add('is-disabled');
+    }
+  }
+  // Update selectall checkbox state
+  const selectallCb = document.getElementById('student-selectall-cb');
+  if (selectallCb) {
+    const allChecked = checked === total && total > 0;
+    selectallCb.classList.toggle('is-checked', allChecked);
+  }
 }
 
 // ── Onboarding Conversation (天禧老用户首次进入) ─────────────────
@@ -4446,16 +4522,470 @@ if (conversationThread) {
   });
 }
 
-// ─ Student Expert Add Button Handler ─────────────────
+// ─ Student Expert Checkbox Toggle & Bulk Add ────────────────
 if (conversationThread) {
   conversationThread.addEventListener('click', (e) => {
-    const btn = e.target.closest('.student-expert-add-btn');
-    if (!btn || btn.classList.contains('is-added')) return;
-    const key = btn.dataset.agentKey;
-    const expert = STUDENT_EXPERTS.find(ex => ex.agentKey === key);
-    if (!expert) return;
-    btn.textContent = '已添加';
-    btn.classList.add('is-added');
-    addStudentExpertToSidebar(expert);
+    // Click on card body toggles checked state
+    const card = e.target.closest('.student-expert-card');
+    if (card && !e.target.closest('.student-expert-bulk-btn') && !e.target.closest('.student-expert-later-btn') && !e.target.closest('.student-expert-selectall')) {
+      if (!card.classList.contains('is-added')) {
+        card.classList.toggle('is-checked');
+        updateStudentExpertBulkCount();
+      }
+      return;
+    }
+
+    // Click on "全选" label
+    const selectallLabel = e.target.closest('.student-expert-selectall');
+    if (selectallLabel) {
+      const cards = document.querySelectorAll('.student-expert-card:not(.is-added)');
+      const allChecked = [...cards].every(c => c.classList.contains('is-checked'));
+      cards.forEach(c => c.classList.toggle('is-checked', !allChecked));
+      updateStudentExpertBulkCount();
+      return;
+    }
+
+    // Click on "稍后添加" button
+    const laterBtn = e.target.closest('.student-expert-later-btn');
+    if (laterBtn) {
+      studentConversationActive = false;
+      laterBtn.disabled = true;
+      const bulkBtnEl = document.querySelector('.student-expert-bulk-btn');
+      if (bulkBtnEl) bulkBtnEl.classList.add('is-disabled');
+
+      setTimeout(() => {
+        appendMessage(createUserBubble('先跳过，后面再添加'));
+
+        const reply = document.createElement('div');
+        reply.className = 'result-section';
+        reply.style.opacity = '1';
+        reply.innerHTML =
+          '<p class="result-text">好的，没问题。随时可以回来添加。现在有什么需要我处理的吗？</p>';
+
+        setTimeout(() => {
+          appendMessage(reply);
+          reply.querySelectorAll('.history-option-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              appendMessage(createUserBubble(btn.textContent || ''));
+            });
+          });
+          const s = document.getElementById('main-stage-scroll');
+          if (s) s.scrollTop = s.scrollHeight;
+        }, 500);
+      }, 200);
+
+      return;
+    }
+
+    // Click on "一键添加" button
+    const bulkBtn = e.target.closest('.student-expert-bulk-btn');
+    if (bulkBtn && !bulkBtn.classList.contains('is-disabled')) {
+      bulkBtn.classList.add('is-disabled');
+      const laterBtnEl = document.querySelector('.student-expert-later-btn');
+      if (laterBtnEl) laterBtnEl.disabled = true;
+      const selectedExperts = [];
+      document.querySelectorAll('.student-expert-card').forEach(c => {
+        const key = c.dataset.agentKey;
+        const expert = STUDENT_EXPERTS.find(ex => ex.agentKey === key);
+        if (!expert) return;
+        if (c.classList.contains('is-checked')) {
+          selectedExperts.push(expert.name);
+          addStudentExpertToSidebar(expert);
+          c.classList.add('is-added');
+          c.classList.remove('is-checked');
+        }
+      });
+
+      updateStudentExpertBulkCount();
+
+      const namesStr = selectedExperts.length > 0 ? selectedExperts.join('、') : '全部';
+      const userQuery = `帮我安装${namesStr}这几个虾`;
+      setTimeout(() => {
+        appendMessage(createUserBubble(userQuery));
+
+        const reply = document.createElement('div');
+        reply.className = 'result-section';
+        reply.style.opacity = '1';
+        const count = selectedExperts.length || STUDENT_EXPERTS.length;
+        const firstExpert = selectedExperts[0] || STUDENT_EXPERTS[0].name;
+        const secondExpert = selectedExperts[1] || STUDENT_EXPERTS[1].name;
+        const recommendations = [
+          `@论文猎手 帮我查一下人工智能领域的核心文献`,
+          `期末了，帮我梳理微积分的重点和考点`,
+          `下周三有个答辩，帮我准备汇报材料`,
+        ];
+
+        reply.innerHTML =
+          `<p class="result-text">好的，${count} 位专家虾已经配置到位。</p>` +
+          `<p class="result-text">接下来，你可以在输入框里@具体的虾（比如 @${firstExpert} 或 @${secondExpert}），让他们开始干活。也可以直接告诉我你的问题，我来搞定。现在手头有什么需要处理的吗？</p>` +
+          `<div class="history-options">${recommendations.map(r => `<button class="history-option-btn" type="button">${escapeHtml(r)}</button>`).join('')}</div>`;
+
+        setTimeout(() => {
+          appendMessage(reply);
+          reply.querySelectorAll('.history-option-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const text = btn.textContent || '';
+              appendMessage(createUserBubble(text));
+            });
+          });
+        }, 500);
+      }, 400);
+
+      return;
+    }
   });
+
+// ── AgentTeam Page ────────────────────────────────────────────
+
+// Sidebar nav entry
+document.getElementById('sidebar-agent-team')?.addEventListener('click', () => {
+  navigateTo('agent-team');
+});
+
+// Recruit member → go to skills market
+document.getElementById('btn-recruit-member')?.addEventListener('click', () => {
+  navigateTo('skills-market');
+});
+
+// Member chat buttons → go to conversation
+document.querySelectorAll('.member-chat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    navigateTo('conversation');
+  });
+});
+
+// Project card expand/collapse
+document.querySelectorAll('.project-card-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const idx = header.dataset.project;
+    const card = document.getElementById('project-card-' + idx);
+    const subtasks = document.getElementById('subtasks-' + idx);
+    if (!card || !subtasks) return;
+    const isExpanded = card.classList.contains('is-expanded');
+    card.classList.toggle('is-expanded', !isExpanded);
+    subtasks.style.display = isExpanded ? 'none' : 'flex';
+  });
+});
+
+// Subtask status cycle: pending → running → done → pending
+function cycleSubtaskStatus(item) {
+  const icon = item.querySelector('.subtask-status-icon');
+  if (!icon) return;
+
+  const isDone = icon.classList.contains('done');
+  const isRunning = icon.classList.contains('running');
+
+  icon.classList.remove('done', 'running', 'pending');
+
+  if (isDone) {
+    icon.classList.add('pending');
+    icon.textContent = '○';
+    item.dataset.done = 'false';
+  } else if (isRunning) {
+    icon.classList.add('done');
+    icon.textContent = '✓';
+    item.dataset.done = 'true';
+  } else {
+    icon.classList.add('running');
+    icon.textContent = '⟳';
+    item.dataset.done = 'false';
+  }
+
+  // Update parent progress bar
+  const projectIdx = item.dataset.project;
+  updateProjectProgress(projectIdx);
+}
+
+function updateProjectProgress(projectIdx) {
+  const subtasksEl = document.getElementById('subtasks-' + projectIdx);
+  if (!subtasksEl) return;
+  const all = subtasksEl.querySelectorAll('.subtask-item');
+  const done = subtasksEl.querySelectorAll('.subtask-item[data-done="true"]');
+  const pct = all.length ? Math.round((done.length / all.length) * 100) : 0;
+
+  const fill = document.querySelector('[data-project-fill="' + projectIdx + '"]');
+  const text = document.querySelector('[data-project-text="' + projectIdx + '"]');
+  if (fill) fill.style.width = pct + '%';
+  if (text) text.textContent = done.length + ' / ' + all.length + ' 任务完成';
+}
+
+document.querySelectorAll('.subtask-item').forEach(item => {
+  item.addEventListener('click', () => cycleSubtaskStatus(item));
+});
+
+// Task Create Modal
+const taskOverlay = document.getElementById('task-create-overlay');
+const taskStep1 = document.getElementById('task-step-1');
+const taskStep2 = document.getElementById('task-step-2');
+
+function openTaskModal() {
+  if (!taskOverlay) return;
+  taskOverlay.style.display = 'grid';
+  if (taskStep1) taskStep1.style.display = '';
+  if (taskStep2) taskStep2.style.display = 'none';
+  const nameInput = document.getElementById('task-name-input');
+  const descInput = document.getElementById('task-desc-input');
+  if (nameInput) nameInput.value = '';
+  if (descInput) descInput.value = '';
+}
+
+function closeTaskModal() {
+  if (taskOverlay) taskOverlay.style.display = 'none';
+}
+
+document.getElementById('btn-new-task')?.addEventListener('click', openTaskModal);
+document.getElementById('task-modal-close')?.addEventListener('click', closeTaskModal);
+document.getElementById('task-modal-close-2')?.addEventListener('click', closeTaskModal);
+document.getElementById('task-cancel-btn')?.addEventListener('click', closeTaskModal);
+
+// Close on overlay click
+taskOverlay?.addEventListener('click', e => {
+  if (e.target === taskOverlay) closeTaskModal();
+});
+
+// Step 1 → Step 2: AI decompose
+document.getElementById('task-decompose-btn')?.addEventListener('click', () => {
+  const nameInput = document.getElementById('task-name-input');
+  const taskName = nameInput?.value.trim() || '新任务';
+
+  const genName = document.getElementById('task-generated-name');
+  if (genName) genName.textContent = taskName;
+
+  if (taskStep1) taskStep1.style.display = 'none';
+  if (taskStep2) taskStep2.style.display = '';
+});
+
+// Step 2 → back to step 1
+document.getElementById('task-back-btn')?.addEventListener('click', () => {
+  if (taskStep1) taskStep1.style.display = '';
+  if (taskStep2) taskStep2.style.display = 'none';
+});
+
+// Step 2 → confirm: create project card
+document.getElementById('task-confirm-btn')?.addEventListener('click', () => {
+  const nameInput = document.getElementById('task-name-input');
+  const taskName = escapeHtml(nameInput?.value.trim() || '新任务');
+
+  const projectList = document.getElementById('project-list');
+  if (!projectList) { closeTaskModal(); return; }
+
+  const newIdx = 'new-' + Date.now();
+  const card = document.createElement('div');
+  card.className = 'project-card is-expanded';
+  card.id = 'project-card-' + newIdx;
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(-8px)';
+  card.style.transition = 'opacity 300ms ease, transform 300ms ease';
+
+  card.innerHTML = `
+    <div class="project-card-header" data-project="${newIdx}">
+      <div class="project-icon">✨</div>
+      <div class="project-meta">
+        <div class="project-name">${taskName}</div>
+        <div class="project-progress-wrap">
+          <div class="project-progress-track">
+            <div class="project-progress-fill" style="width:0%;" data-project-fill="${newIdx}"></div>
+          </div>
+          <span class="project-progress-text" data-project-text="${newIdx}">0 / 3 任务完成</span>
+        </div>
+      </div>
+      <div class="project-deadline">新建</div>
+      <div class="project-expand-icon" data-project="${newIdx}">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 6l4 4 4-4" stroke="rgba(255,255,255,0.46)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="project-subtasks" id="subtasks-${newIdx}">
+      <div class="subtask-item" data-done="false" data-project="${newIdx}">
+        <div class="subtask-status-icon pending">○</div>
+        <div class="subtask-info">
+          <span class="subtask-name">资料收集与整理</span>
+          <div class="subtask-assignee">
+            <div class="subtask-avatar" style="background:#ede9fe;"><img src="./icon/figma/a3d8d6f5-e399-4108-be4b-06175be4e067.png" alt="" /></div>
+            <span>数分君</span>
+          </div>
+        </div>
+        <span class="subtask-time">2h</span>
+      </div>
+      <div class="subtask-item" data-done="false" data-project="${newIdx}">
+        <div class="subtask-status-icon pending">○</div>
+        <div class="subtask-info">
+          <span class="subtask-name">内容框架搭建与撰写</span>
+          <div class="subtask-assignee">
+            <div class="subtask-avatar" style="background:#fee2e2;"><img src="./icon/figma/6e7f35b4-698d-4cbc-8548-89e49d2d6816.png" alt="" /></div>
+            <span>小红</span>
+          </div>
+        </div>
+        <span class="subtask-time">3h</span>
+      </div>
+      <div class="subtask-item" data-done="false" data-project="${newIdx}">
+        <div class="subtask-status-icon pending">○</div>
+        <div class="subtask-info">
+          <span class="subtask-name">排期规划与风险评估</span>
+          <div class="subtask-assignee">
+            <div class="subtask-avatar" style="background:#fef9c3;"><img src="./icon/figma/195725a2-e04d-49d9-aefb-4a57647f371f.png" alt="" /></div>
+            <span>小项</span>
+          </div>
+        </div>
+        <span class="subtask-time">1h</span>
+      </div>
+    </div>
+  `;
+
+  projectList.insertBefore(card, projectList.firstChild);
+
+  // Wire up new subtask clicks
+  card.querySelectorAll('.subtask-item').forEach(item => {
+    item.addEventListener('click', () => cycleSubtaskStatus(item));
+  });
+
+  // Wire up new header expand/collapse
+  card.querySelector('.project-card-header')?.addEventListener('click', () => {
+    const subtasks = document.getElementById('subtasks-' + newIdx);
+    if (!subtasks) return;
+    const isExpanded = card.classList.contains('is-expanded');
+    card.classList.toggle('is-expanded', !isExpanded);
+    subtasks.style.display = isExpanded ? 'none' : 'flex';
+  });
+
+  // Fade in
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    });
+  });
+
+  closeTaskModal();
+});
+
+// ── 新建 Agent 团队弹窗 ───────────────────────────────────────
+
+const createTeamOverlay  = document.getElementById('create-team-overlay');
+const createTeamClose    = document.getElementById('create-team-close');
+const createTeamCancel   = document.getElementById('create-team-cancel');
+const createTeamConfirm  = document.getElementById('create-team-confirm');
+const createTeamNameInput = document.getElementById('create-team-name-input');
+const createTeamSelectedList = document.getElementById('create-team-selected-list');
+const createTeamEmptyHint    = document.getElementById('create-team-empty-hint');
+
+// 已选成员集合：{ agentId -> { name, avatarSrc, avatarBg } }
+let selectedTeamMembers = {};
+
+function openCreateTeamModal() {
+  if (!createTeamOverlay) return;
+  selectedTeamMembers = {};
+  if (createTeamNameInput) createTeamNameInput.value = '';
+  // Reset all add buttons
+  document.querySelectorAll('.create-team-agent-item').forEach(item => {
+    item.classList.remove('is-selected');
+    const btn = item.querySelector('.cta-add-btn');
+    if (btn) btn.textContent = '+';
+  });
+  renderSelectedChips();
+  createTeamOverlay.style.display = 'grid';
+}
+
+function closeCreateTeamModal() {
+  if (createTeamOverlay) createTeamOverlay.style.display = 'none';
+}
+
+function renderSelectedChips() {
+  if (!createTeamSelectedList) return;
+  const ids = Object.keys(selectedTeamMembers);
+  if (createTeamEmptyHint) createTeamEmptyHint.style.display = ids.length ? 'none' : '';
+  // Remove existing chips
+  createTeamSelectedList.querySelectorAll('.create-team-selected-chip').forEach(c => c.remove());
+  ids.forEach(id => {
+    const m = selectedTeamMembers[id];
+    const chip = document.createElement('div');
+    chip.className = 'create-team-selected-chip';
+    chip.innerHTML =
+      `<div class="create-team-selected-chip-avatar" style="background:${escapeHtml(m.bg)};">` +
+      `<img src="${escapeHtml(m.avatar)}" alt="" /></div>` +
+      `<span>${escapeHtml(m.name)}</span>`;
+    createTeamSelectedList.appendChild(chip);
+  });
+  // Enable/disable confirm
+  if (createTeamConfirm) createTeamConfirm.disabled = ids.length === 0;
+}
+
+// Wire up add buttons
+document.querySelectorAll('.create-team-agent-item').forEach(item => {
+  const btn = item.querySelector('.cta-add-btn');
+  if (!btn) return;
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const agentId = item.dataset.agentId;
+    const nameEl  = item.querySelector('.cta-name');
+    const avatarEl = item.querySelector('.cta-avatar img');
+    const avatarWrap = item.querySelector('.cta-avatar');
+    const bg = avatarWrap ? avatarWrap.style.background : '#333';
+    if (item.classList.contains('is-selected')) {
+      // Deselect
+      item.classList.remove('is-selected');
+      btn.textContent = '+';
+      delete selectedTeamMembers[agentId];
+    } else {
+      // Select
+      item.classList.add('is-selected');
+      btn.textContent = '✓';
+      selectedTeamMembers[agentId] = {
+        name: nameEl?.textContent || agentId,
+        avatar: avatarEl?.src || '',
+        bg,
+      };
+    }
+    renderSelectedChips();
+  });
+});
+
+// Open / close
+document.getElementById('create-team-btn')?.addEventListener('click', openCreateTeamModal);
+createTeamClose?.addEventListener('click', closeCreateTeamModal);
+createTeamCancel?.addEventListener('click', closeCreateTeamModal);
+createTeamOverlay?.addEventListener('click', e => {
+  if (e.target === createTeamOverlay) closeCreateTeamModal();
+});
+
+// Confirm → insert team card into sidebar + navigate
+createTeamConfirm?.addEventListener('click', () => {
+  const teamName = createTeamNameInput?.value.trim() || '我的 Agent 团队';
+  const emoji    = document.getElementById('create-team-icon-pick')?.textContent || '🚀';
+
+  // Insert a new agent-card into sidebar agent-block
+  const agentBlock = document.querySelector('.agent-block');
+  if (agentBlock) {
+    const newCard = document.createElement('div');
+    newCard.className = 'agent-card secondary-agent';
+    newCard.dataset.agent = 'agent-team-' + Date.now();
+    newCard.innerHTML =
+      `<div class="agent-avatar-wrap" style="background:#e0e7ff;">` +
+      `<div class="agent-avatar-clip" style="display:flex;align-items:center;justify-content:center;font-size:20px;">${escapeHtml(emoji)}</div>` +
+      `</div>` +
+      `<span class="agent-copy">` +
+      `<strong>${escapeHtml(teamName)}</strong>` +
+      `<small>Agent 团队 · ${Object.keys(selectedTeamMembers).length} 位成员</small>` +
+      `</span>`;
+
+    // Insert before the bottom section
+    const sidebarBottom = agentBlock.parentElement?.querySelector('.sidebar-bottom');
+    agentBlock.appendChild(newCard);
+
+    // Mark as active
+    document.querySelectorAll('.agent-card, .secondary-agent').forEach(c => c.classList.remove('is-active'));
+    newCard.classList.add('is-active');
+
+    // Wire up click → agent-team page
+    newCard.addEventListener('click', () => {
+      document.querySelectorAll('.agent-card, .secondary-agent').forEach(c => c.classList.remove('is-active'));
+      newCard.classList.add('is-active');
+      navigateTo('agent-team');
+    });
+  }
+
+  closeCreateTeamModal();
+  navigateTo('agent-team');
+});
 }
