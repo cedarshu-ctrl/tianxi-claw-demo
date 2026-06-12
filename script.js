@@ -823,6 +823,8 @@ function renderPage(page) {
   const thread = document.getElementById('conversation-thread');
   const skillsMarket = document.getElementById('skills-market-page');
   const agentTeamPage = document.getElementById('agent-team-page');
+  const officePage = document.getElementById('office-page');
+  const projectDetailPage = document.getElementById('project-detail-page');
   const scroll = document.getElementById('main-stage-scroll');
   const composer = document.getElementById('composer-form');
   const topTip = document.querySelector('.top-tip');
@@ -833,9 +835,11 @@ function renderPage(page) {
     thread.style.display = 'none';
     if (skillsMarket) skillsMarket.style.display = 'none';
     if (agentTeamPage) agentTeamPage.style.display = 'none';
+    if (officePage) officePage.style.display = 'none';
+    if (projectDetailPage) projectDetailPage.style.display = 'none';
     if (composer) composer.style.display = '';
     if (topTip) topTip.style.display = '';
-    if (mainStage) { mainStage.classList.remove('is-skills-market'); mainStage.classList.remove('is-agent-team'); }
+    if (mainStage) { mainStage.classList.remove('is-skills-market'); mainStage.classList.remove('is-agent-team'); mainStage.classList.remove('is-office'); mainStage.classList.remove('is-project-detail'); }
     if (scroll) {
       scroll.style.justifyContent = 'flex-end';
       scroll.style.paddingTop = '60px';
@@ -851,9 +855,11 @@ function renderPage(page) {
     thread.style.display = 'flex';
     if (skillsMarket) skillsMarket.style.display = 'none';
     if (agentTeamPage) agentTeamPage.style.display = 'none';
+    if (officePage) officePage.style.display = 'none';
+    if (projectDetailPage) projectDetailPage.style.display = 'none';
     if (composer) composer.style.display = '';
     if (topTip) topTip.style.display = '';
-    if (mainStage) { mainStage.classList.remove('is-skills-market'); mainStage.classList.remove('is-agent-team'); }
+    if (mainStage) { mainStage.classList.remove('is-skills-market'); mainStage.classList.remove('is-agent-team'); mainStage.classList.remove('is-office'); mainStage.classList.remove('is-project-detail'); }
     if (scroll) {
       scroll.style.justifyContent = 'flex-start';
       scroll.style.paddingTop = '20px';
@@ -863,9 +869,11 @@ function renderPage(page) {
     thread.style.display = 'none';
     if (skillsMarket) skillsMarket.style.display = 'block';
     if (agentTeamPage) agentTeamPage.style.display = 'none';
+    if (officePage) officePage.style.display = 'none';
+    if (projectDetailPage) projectDetailPage.style.display = 'none';
     if (composer) composer.style.display = 'none';
     if (topTip) topTip.style.display = 'none';
-    if (mainStage) { mainStage.classList.add('is-skills-market'); mainStage.classList.remove('is-agent-team'); }
+    if (mainStage) { mainStage.classList.add('is-skills-market'); mainStage.classList.remove('is-agent-team'); mainStage.classList.remove('is-office'); mainStage.classList.remove('is-project-detail'); }
     if (scroll) {
       scroll.style.justifyContent = 'flex-start';
       scroll.style.paddingTop = '0';
@@ -876,12 +884,46 @@ function renderPage(page) {
     thread.style.display = 'none';
     if (skillsMarket) skillsMarket.style.display = 'none';
     if (agentTeamPage) agentTeamPage.style.display = 'block';
+    if (officePage) officePage.style.display = 'none';
+    if (projectDetailPage) projectDetailPage.style.display = 'none';
     if (composer) composer.style.display = 'none';
     if (topTip) topTip.style.display = 'none';
-    if (mainStage) { mainStage.classList.remove('is-skills-market'); mainStage.classList.add('is-agent-team'); }
+    if (mainStage) { mainStage.classList.remove('is-skills-market'); mainStage.classList.add('is-agent-team'); mainStage.classList.remove('is-office'); mainStage.classList.remove('is-project-detail'); }
     if (scroll) {
       scroll.style.justifyContent = 'flex-start';
       scroll.style.paddingTop = '0';
+    }
+  } else if (page === 'office') {
+    welcomePanel.style.display = 'none';
+    thread.style.display = 'none';
+    if (skillsMarket) skillsMarket.style.display = 'none';
+    if (agentTeamPage) agentTeamPage.style.display = 'none';
+    if (officePage) officePage.style.display = 'block';
+    if (projectDetailPage) projectDetailPage.style.display = 'none';
+    if (composer) composer.style.display = 'none';
+    if (topTip) topTip.style.display = 'none';
+    if (mainStage) { mainStage.classList.remove('is-skills-market'); mainStage.classList.remove('is-agent-team'); mainStage.classList.add('is-office'); mainStage.classList.remove('is-project-detail'); }
+    if (scroll) {
+      scroll.style.justifyContent = 'flex-start';
+      scroll.style.paddingTop = '0';
+      scroll.style.height = '100%';
+    }
+    // 渲染 React 应用（懒初始化，只渲染一次）
+    initOfficeApp();
+  } else if (page === 'project-detail') {
+    welcomePanel.style.display = 'none';
+    thread.style.display = 'none';
+    if (skillsMarket) skillsMarket.style.display = 'none';
+    if (agentTeamPage) agentTeamPage.style.display = 'none';
+    if (officePage) officePage.style.display = 'none';
+    if (projectDetailPage) projectDetailPage.style.display = 'flex';
+    if (composer) composer.style.display = 'none';
+    if (topTip) topTip.style.display = 'none';
+    if (mainStage) { mainStage.classList.remove('is-skills-market'); mainStage.classList.remove('is-agent-team'); mainStage.classList.remove('is-office'); mainStage.classList.add('is-project-detail'); }
+    if (scroll) {
+      scroll.style.justifyContent = 'flex-start';
+      scroll.style.paddingTop = '0';
+      scroll.style.height = '100%';
     }
   }
 }
@@ -4988,4 +5030,50 @@ createTeamConfirm?.addEventListener('click', () => {
   closeCreateTeamModal();
   navigateTo('agent-team');
 });
+
+// ── 智能体办公室页面 ─────────────────────────────────────────
+
+let officeAppMounted = false;
+
+function initOfficeApp() {
+  if (officeAppMounted) return;
+  const root = document.getElementById('office-root');
+  if (!root) return;
+
+  // 等待 Babel 编译完成后再渲染
+  function tryMount() {
+    if (typeof window.OfficeApp === 'function' && window.ReactDOM) {
+      try {
+        const reactRoot = window.ReactDOM.createRoot(root);
+        reactRoot.render(window.React.createElement(window.OfficeApp));
+        officeAppMounted = true;
+      } catch (e) {
+        console.error('OfficeApp mount error:', e);
+      }
+    } else {
+      setTimeout(tryMount, 200);
+    }
+  }
+  tryMount();
+}
+
+// 点击项目卡片进入项目详情页（群聊视图）
+document.addEventListener('click', function(e) {
+  const header = e.target.closest('.project-card-header');
+  if (header) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    navigateTo('project-detail');
+  }
+}, true);
+
+// 项目详情页返回按钮
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('#pd-back-btn');
+  if (btn) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    navigateTo('agent-team');
+  }
+}, true);
 }

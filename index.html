@@ -10,7 +10,13 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=64" />
+    <link rel="stylesheet" href="./styles.css?v=78" />
+    <!-- demo 办公室场景 CSS（含 .floor .stage .agent 等定位规则）-->
+    <link rel="stylesheet" href="./office-demo.css" />
+    <!-- React + Babel for 智能体办公室 -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   </head>
   <body>
     <main class="app-shell">
@@ -89,11 +95,10 @@
             <!-- Expanded state -->
             <div class="sidebar-inner" id="sidebar-expanded">
               <div class="sidebar-header">
-                <img
-                  class="sidebar-logo"
-                  src="./icon/sidebar-logo.svg"
-                  alt="天禧 Claw"
-                />
+                <div class="sidebar-brand">
+                  <img class="sidebar-brand-logo" src="./icon/sidebar-logo.svg" alt="" />
+                  <span class="sidebar-brand-name">天禧 <b>Claw</b></span>
+                </div>
                 <img
                   class="mini-square-image sidebar-toggle"
                   id="sidebar-collapse-btn"
@@ -103,6 +108,21 @@
               </div>
 
               <div class="sidebar-content">
+
+                <!-- 新建按钮行：在天禧Claw下方、小天上方 -->
+                <div class="sidebar-create-row">
+                  <div class="create-agent-button" id="create-agent-btn">
+                    <img src="./icon/plus.svg" alt="" />
+                    <span>新建智能体</span>
+                  </div>
+                  <div class="create-team-button" id="create-team-btn" title="新建 Agent 团队">
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6.5 1v11M1 6.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span>新建团队</span>
+                  </div>
+                </div>
+
                 <section class="agent-block">
                   <div class="agent-card is-active" data-agent="xiaotian">
                     <div class="agent-avatar-wrap" style="background: #fee2e2;">
@@ -126,18 +146,6 @@
                       <span>帮我把智能体广场里所有...</span>
                     </div>
                   </nav>
-
-                  <div class="agent-card secondary-agent" id="sidebar-agent-team" data-agent="agent-team">
-                    <div class="agent-avatar-wrap" style="background: #fef3c7;">
-                      <div class="agent-avatar-clip">
-                        <img src="./icon/股市行情分析所.png" alt="" />
-                      </div>
-                    </div>
-                    <span class="agent-copy">
-                      <strong>股市投研分析队</strong>
-                      <small>多 Agent 协作，深度研判市场</small>
-                    </span>
-                  </div>
 
                   <div class="agent-card secondary-agent" data-agent="data-analyst">
                     <div class="agent-avatar-wrap" style="background: #ede9fe;">
@@ -165,34 +173,53 @@
                 </section>
 
                 <div class="sidebar-bottom">
-                  <div class="sidebar-create-row">
-                    <div class="create-agent-button" id="create-agent-btn">
-                      <img src="./icon/plus.svg" alt="" />
-                      <span>新建智能体</span>
+                  <!-- 分割线 + AgentTeam 区 -->
+                  <div class="sidebar-section-divider">
+                    <span>Agent 团队</span>
+                  </div>
+
+                  <div class="agent-card secondary-agent" id="sidebar-agent-team" data-agent="agent-team">
+                    <div class="agent-avatar-wrap" style="background: #fef3c7;">
+                      <div class="agent-avatar-clip">
+                        <img src="./icon/股市行情分析所.png" alt="" />
+                      </div>
                     </div>
-                    <div class="create-team-button" id="create-team-btn" title="新建 Agent 团队">
-                      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6.5 1v11M1 6.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                      </svg>
-                      <span>新建团队</span>
-                    </div>
+                    <span class="agent-copy">
+                      <strong>股市投研分析队</strong>
+                      <small>多 Agent 协作，深度研判市场</small>
+                    </span>
                   </div>
 
                   <nav class="sidebar-links">
                     <div class="sidebar-link" id="sidebar-agent-market">
-                      <img src="./icon/gear.svg" alt="" />
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+                        <circle cx="9" cy="9" r="6.5" stroke="#3F4046" stroke-opacity="0.6" stroke-width="1.3"/>
+                        <circle cx="9" cy="9" r="2.5" stroke="#3F4046" stroke-opacity="0.6" stroke-width="1.3"/>
+                        <path d="M9 2.5V6M9 12v3.5M2.5 9H6M12 9h3.5" stroke="#3F4046" stroke-opacity="0.6" stroke-width="1.3" stroke-linecap="round"/>
+                      </svg>
                       <span>智能体广场</span>
                     </div>
                     <div class="sidebar-link" id="sidebar-skill-market">
-                      <img src="./icon/gear.svg" alt="" />
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+                        <path d="M3 4.5A1.5 1.5 0 014.5 3h9A1.5 1.5 0 0115 4.5v9a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 013 13.5v-9z" stroke="#3F4046" stroke-opacity="0.6" stroke-width="1.3"/>
+                        <path d="M6.5 9h5M9 6.5v5" stroke="#3F4046" stroke-opacity="0.6" stroke-width="1.3" stroke-linecap="round"/>
+                      </svg>
                       <span>技能广场</span>
                     </div>
                     <div class="sidebar-link" id="sidebar-timer-task">
-                      <img src="./icon/clock.svg" alt="" />
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+                        <circle cx="9" cy="9.5" r="6.5" stroke="#3F4046" stroke-opacity="0.6" stroke-width="1.3"/>
+                        <path d="M9 6.5v3.5l2.5 1.5" stroke="#3F4046" stroke-opacity="0.6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M7 2.5h4" stroke="#3F4046" stroke-opacity="0.6" stroke-width="1.3" stroke-linecap="round"/>
+                      </svg>
                       <span>任务中心</span>
                     </div>
                     <div class="sidebar-link" id="sidebar-subscription">
-                      <img src="./icon/clock.svg" alt="" />
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+                        <rect x="2.5" y="4.5" width="13" height="9" rx="1.5" stroke="#3F4046" stroke-opacity="0.6" stroke-width="1.3"/>
+                        <path d="M2.5 7.5h13" stroke="#3F4046" stroke-opacity="0.6" stroke-width="1.3"/>
+                        <path d="M5.5 11h3" stroke="#3F4046" stroke-opacity="0.6" stroke-width="1.3" stroke-linecap="round"/>
+                      </svg>
                       <span>订阅管理</span>
                     </div>
                   </nav>
@@ -236,6 +263,8 @@
                   <div id="partial-modals"></div>
                   <div id="partial-conversation"></div>
                   <div id="partial-agent-team"></div>
+                  <div id="partial-project-detail"></div>
+                  <div id="partial-office"></div>
                 </div>
               </div>
 
@@ -425,6 +454,8 @@
         ['partial-preview-panel',  'partials/preview-panel.html'],
         ['partial-panels',         'partials/panels.html'],
         ['partial-agent-team',     'partials/agent-team.html'],
+        ['partial-project-detail', 'partials/project-detail.html'],
+        ['partial-office',         'partials/office.html'],
       ];
 
       await Promise.all(partials.map(async ([id, url]) => {
@@ -435,8 +466,34 @@
       }));
 
       const script = document.createElement('script');
-      script.src = './script.js?v=57';
+      script.src = './script.js?v=58';
       document.body.appendChild(script);
+
+      // 加载办公室 JSX 模块：fetch → Babel.transform → eval（动态插入 text/babel 不会自动编译）
+      const jsxFiles = [
+        './office-engine.jsx',
+        './office-characters.jsx',
+        './office-scene.jsx',
+        './office-chat.jsx',
+        './office-workspace.jsx',
+        './office-app.jsx',
+      ];
+      // 等 Babel 就绪
+      function waitBabel() {
+        return new Promise(resolve => {
+          const check = () => (window.Babel ? resolve() : setTimeout(check, 50));
+          check();
+        });
+      }
+      waitBabel().then(async () => {
+        for (const src of jsxFiles) {
+          const code = await fetch(src).then(r => r.text());
+          const compiled = Babel.transform(code, { presets: ['react'] }).code;
+          // eslint-disable-next-line no-new-func
+          new Function(compiled)();
+        }
+        window.__officeJsxReady = true;
+      });
     })();
     </script>
   </body>

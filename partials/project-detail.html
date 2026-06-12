@@ -1,0 +1,260 @@
+<div id="project-detail-page" style="display:none;">
+  <div class="project-detail-container">
+
+    <!-- 顶部栏 -->
+    <div class="pd-header">
+      <button class="pd-back-btn" id="pd-back-btn" type="button">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 3l-5 5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        返回
+      </button>
+      <div class="pd-project-info">
+        <span class="pd-project-icon">&#128200;</span>
+        <span class="pd-project-name">沪深300季度投研报告</span>
+      </div>
+      <div class="pd-project-status">
+        <span class="pd-status-badge">执行中</span>
+      </div>
+      <div class="pd-member-avatars">
+        <div class="pd-mini-avatar" style="background:#fef3c7;"><img src="./icon/agudingpan.png" alt="" /></div>
+        <div class="pd-mini-avatar" style="background:#dbeafe;"><img src="./icon/hongguanfenxi.png" alt="" /></div>
+        <div class="pd-mini-avatar" style="background:#d1fae5;"><img src="./icon/jijinpeizhi.png" alt="" /></div>
+        <div class="pd-mini-avatar" style="background:#fce7f3;"><img src="./icon/gupiaozhenduan.png" alt="" /></div>
+        <span class="pd-member-count">4人</span>
+      </div>
+    </div>
+
+    <!-- 聊天区域 -->
+    <div class="pd-thread">
+
+      <!-- 团队组建 -->
+      <div class="pd-system-message"><span class="pd-system-text">项目已创建，队长正在组建团队...</span></div>
+      <div class="pd-system-message"><span class="pd-system-text">已自动匹配 4 位成员加入</span></div>
+
+      <!-- 队长：制定分工计划 -->
+      <div class="pd-member-message is-captain">
+        <div class="pd-member-avatar" style="background:#fef3c7;">
+          <img src="./icon/agudingpan.png" alt="" />
+        </div>
+        <div class="pd-member-bubble-wrap">
+          <span class="pd-member-name">市场监控师 <em style="color:#b8860b;font-style:normal;">[队长]</em></span>
+          <div class="pd-member-bubble">
+            各位，新项目"沪深300季度投研报告"已启动。我制定了以下执行计划：<br/><br/>
+            1. <b>宏观经济分析师</b> — 梳理Q3宏观经济数据与政策面变化<br/>
+            2. <b>股票诊断师</b> — 对沪深300权重股做基本面+技术面诊断<br/>
+            3. <b>我（市场监控师）</b> — 监控资金流向和板块轮动<br/>
+            4. <b>基金配置顾问</b> — 等待前三位产出，整合为配置建议<br/><br/>
+            大家确认各自任务，有问题现在提出。
+          </div>
+        </div>
+      </div>
+
+      <!-- 宏观分析师响应 -->
+      <div class="pd-member-message">
+        <div class="pd-member-avatar" style="background:#dbeafe;">
+          <img src="./icon/hongguanfenxi.png" alt="" />
+        </div>
+        <div class="pd-member-bubble-wrap">
+          <span class="pd-member-name">宏观经济分析师</span>
+          <div class="pd-member-bubble">
+            收到。宏观面我负责三个维度：GDP增速与三驾马车、货币政策走向（特别是LPR和MLF操作）、以及房地产与消费数据。预计4小时内完成初稿。
+          </div>
+        </div>
+      </div>
+
+      <!-- 股票诊断师响应 -->
+      <div class="pd-member-message">
+        <div class="pd-member-avatar" style="background:#fce7f3;">
+          <img src="./icon/gupiaozhenduan.png" alt="" />
+        </div>
+        <div class="pd-member-bubble-wrap">
+          <span class="pd-member-name">股票诊断师</span>
+          <div class="pd-member-bubble">
+            收到。我重点覆盖前十大权重股（茅台、宁德、招行等），每只产出PE/PB/ROE三张表 + 技术面关键位。预计6小时。
+          </div>
+        </div>
+      </div>
+
+      <div class="pd-system-message"><span class="pd-system-text">队长已分配 3 个子任务，项目启动</span></div>
+
+      <!-- 宏观分析师产出 -->
+      <div class="pd-member-message">
+        <div class="pd-member-avatar" style="background:#dbeafe;">
+          <img src="./icon/hongguanfenxi.png" alt="" />
+        </div>
+        <div class="pd-member-bubble-wrap">
+          <span class="pd-member-name">宏观经济分析师</span>
+          <div class="pd-member-bubble">
+            【阶段产出 - 宏观面】<br/><br/>
+            Q3 GDP同比增长4.8%，较Q2回落0.3个百分点。三驾马车里出口贡献最大（+1.2pp），消费略有走弱（+1.8pp），投资拖累（-0.1pp）。<br/><br/>
+            央行9月MLF缩量续作，LPR维持不变，但表态偏鸽。房地产销售面积同比-15%，但一线城市已出现企稳迹象。<br/><br/>
+            <b>初步判断</b>：经济处于弱复苏阶段，政策底已现，市场底可能在确认中。
+          </div>
+        </div>
+      </div>
+
+      <!-- 队长协调 -->
+      <div class="pd-member-message is-captain">
+        <div class="pd-member-avatar" style="background:#fef3c7;">
+          <img src="./icon/agudingpan.png" alt="" />
+        </div>
+        <div class="pd-member-bubble-wrap">
+          <span class="pd-member-name">市场监控师 <em style="color:#b8860b;font-style:normal;">[队长]</em></span>
+          <div class="pd-member-bubble">
+            宏观面收到，结论清晰。诊断师，权重股那边进展如何？
+          </div>
+        </div>
+      </div>
+
+      <!-- 股票诊断师产出 -->
+      <div class="pd-member-message">
+        <div class="pd-member-avatar" style="background:#fce7f3;">
+          <img src="./icon/gupiaozhenduan.png" alt="" />
+        </div>
+        <div class="pd-member-bubble-wrap">
+          <span class="pd-member-name">股票诊断师</span>
+          <div class="pd-member-bubble">
+            【阶段产出 - 权重股诊断】<br/><br/>
+            已完成 8/10 只权重股分析。两个值得关注的信号：<br/><br/>
+            1. <b>宁德时代</b>：ROE连续3季度下滑（18%→14%），但PB处于历史20%分位，技术面在年线附近反复震荡<br/>
+            2. <b>招商银行</b>：净息差收窄但资产质量改善，ROE稳定在15%，技术面突破60日均线<br/><br/>
+            剩余2只（中国平安、美的集团）30分钟内完成。
+          </div>
+        </div>
+      </div>
+
+      <div class="pd-system-message"><span class="pd-system-text">队长正在评估当前进展...</span></div>
+
+      <!-- 队长反思+再规划 -->
+      <div class="pd-member-message is-captain">
+        <div class="pd-member-avatar" style="background:#fef3c7;">
+          <img src="./icon/agudingpan.png" alt="" />
+        </div>
+        <div class="pd-member-bubble-wrap">
+          <span class="pd-member-name">市场监控师 <em style="color:#b8860b;font-style:normal;">[队长]</em></span>
+          <div class="pd-member-bubble">
+            等一下，我发现一个问题。我们目前的分析缺少一个关键维度 — <b>外资流向</b>。<br/><br/>
+            最近北向资金连续3周净流入，但我们的分析没有覆盖这个变量。这对沪深300的配置建议影响很大。<br/><br/>
+            <b>调整计划</b>：<br/>
+            1. 宏观分析师，补充"外资流向与汇率"小节<br/>
+            2. 我补充近一个月北向资金行业分布数据<br/>
+            3. 基金配置顾问，你可以提前启动，先把框架搭起来
+          </div>
+        </div>
+      </div>
+
+      <div class="pd-system-message"><span class="pd-system-text">队长重新调整了任务分配</span></div>
+
+      <!-- 宏观分析师响应调整 -->
+      <div class="pd-member-message">
+        <div class="pd-member-avatar" style="background:#dbeafe;">
+          <img src="./icon/hongguanfenxi.png" alt="" />
+        </div>
+        <div class="pd-member-bubble-wrap">
+          <span class="pd-member-name">宏观经济分析师</span>
+          <div class="pd-member-bubble">
+            明白，外资流向确实重要。我补充美元/人民币走势、中美利差变化、以及北向资金近一个月行业偏好。预计额外1.5小时。
+          </div>
+        </div>
+      </div>
+
+      <!-- 基金配置顾问响应调整 -->
+      <div class="pd-member-message">
+        <div class="pd-member-avatar" style="background:#d1fae5;">
+          <img src="./icon/jijinpeizhi.png" alt="" />
+        </div>
+        <div class="pd-member-bubble-wrap">
+          <span class="pd-member-name">基金配置顾问</span>
+          <div class="pd-member-bubble">
+            收到，我先把配置建议的框架搭起来。初步思路：<br/><br/>
+            - 核心仓位（60%）：沪深300ETF + 大金融蓝筹<br/>
+            - 卫星仓位（30%）：新能源/半导体等成长方向<br/>
+            - 现金（10%）：应对波动<br/><br/>
+            等大家数据到齐后我再细化比例。
+          </div>
+        </div>
+      </div>
+
+      <div class="pd-system-message"><span class="pd-system-text">所有补充数据已齐</span></div>
+
+      <!-- 基金配置顾问最终产出 -->
+      <div class="pd-member-message">
+        <div class="pd-member-avatar" style="background:#d1fae5;">
+          <img src="./icon/jijinpeizhi.png" alt="" />
+        </div>
+        <div class="pd-member-bubble-wrap">
+          <span class="pd-member-name">基金配置顾问</span>
+          <div class="pd-member-bubble">
+            【最终产出 - Q4配置建议】<br/><br/>
+            <b>整体判断</b>：弱复苏+外资回流，沪深300处于配置窗口期。<br/><br/>
+            <b>核心仓位（65%）</b>：<br/>
+            - 沪深300ETF（30%） — Beta仓位<br/>
+            - 银行/保险（20%） — 外资持续流入，估值低位<br/>
+            - 消费龙头（15%） — 政策刺激预期<br/><br/>
+            <b>卫星仓位（25%）</b>：<br/>
+            - 新能源（10%） — 估值修复空间<br/>
+            - 半导体（10%） — 国产替代逻辑<br/>
+            - 医药（5%） — 防御配置<br/><br/>
+            <b>现金（10%）</b><br/><br/>
+            <b>风险提示</b>：地缘冲突升级、美联储超预期加息、国内政策不及预期
+          </div>
+        </div>
+      </div>
+
+      <!-- 队长汇总 + 总结 + PDF下载链接 -->
+      <div class="pd-member-message is-captain">
+        <div class="pd-member-avatar" style="background:#fef3c7;">
+          <img src="./icon/agudingpan.png" alt="" />
+        </div>
+        <div class="pd-member-bubble-wrap">
+          <span class="pd-member-name">市场监控师 <em style="color:#b8860b;font-style:normal;">[队长]</em></span>
+          <div class="pd-member-bubble">
+            好，汇总完成！这份投研报告覆盖了宏观面、个股诊断、资金流向和配置建议四个维度。<br/><br/>
+            最终交叉校验结果：<br/>
+            - 宏观判断与个股估值一致<br/>
+            - 外资流向佐证了大金融配置逻辑<br/>
+            - 风险因素已充分揭示<br/><br/>
+            <b>总结</b>：弱复苏+外资回流，沪深300处于配置窗口期。核心建议加仓大金融蓝筹与消费龙头，卫星仓位关注新能源和半导体。现金10%应对波动。<br/><br/>
+            <div class="pd-doc-card">
+              <div class="pd-doc-left">
+                <div class="pd-doc-icon">
+                  <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="3" width="26" height="26" rx="4" fill="#dc2626" fill-opacity="0.08"/>
+                    <path d="M10 8h8l4 4v14a2 2 0 01-2 2H10a2 2 0 01-2-2V10a2 2 0 012-2z" fill="#ef4444"/>
+                    <path d="M18 8v4h4" stroke="#fff" stroke-width="1.2" fill="none"/>
+                    <text x="15" y="21" text-anchor="middle" font-size="5" fill="#fff" font-weight="bold" font-family="sans-serif">PDF</text>
+                  </svg>
+                </div>
+                <div class="pd-doc-info">
+                  <div class="pd-doc-name">沪深300季度投研报告_Q4.pdf</div>
+                  <div class="pd-doc-meta">PDF · 2.4 MB</div>
+                </div>
+              </div>
+              <button class="pd-doc-download" type="button">
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 3v8M9 11l-3-3M9 11l3-3" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M3 13v2h12v-2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pd-system-message"><span class="pd-system-text">项目完成度 100%，等待发起人审阅</span></div>
+
+    </div>
+
+    <!-- 底部输入框 -->
+    <div class="pd-input-bar">
+      <div class="pd-composer-card">
+        <input class="pd-composer-input" type="text" placeholder="补充信息或提出问题，团队将即时响应..." />
+        <button class="send-button" type="button">
+          <img src="./send.svg" alt="" />
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
